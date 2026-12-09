@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 6–10 Mathematics HW & CW Exercise Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-page: #F0F9FF;
+            --bg-runner: #F2FAFF;
+            --banner-bg: linear-gradient(90deg, #E0F2FE 0%, #F0F9FF 55%, #E0F2FE 100%);
+            --banner-border: #38BDF8;
+            --banner-shadow: rgba(14, 165, 233, 0.12);
+            --accent-primary: #0284C7;
+            --accent-hover: #0369A1;
+            --accent-soft: #E0F2FE;
+            --accent-soft-border: #BAE6FD;
+            --accent-text: #0369A1;
+            --btn-cta-bg: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+            --btn-cta-hover: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 100%);
+            --btn-cta-shadow: #0369A1;
+            --btn-cta-text: #FFFFFF;
+            --map-answered-bg: #0284C7;
+            --map-answered-border: #0369A1;
+            --map-answered-text: #FFFFFF;
+            --map-current-border: #0284C7;
+        }
+        [data-theme="emerald"] {
+            --bg-page: #F0FDF4;
+            --bg-runner: #F3FBF7;
+            --banner-bg: linear-gradient(90deg, #DCFCE7 0%, #F0FDF4 55%, #DCFCE7 100%);
+            --banner-border: #34D399;
+            --banner-shadow: rgba(16, 185, 129, 0.12);
+            --accent-primary: #059669;
+            --accent-hover: #047857;
+            --accent-soft: #D1FAE5;
+            --accent-soft-border: #A7F3D0;
+            --accent-text: #065F46;
+            --btn-cta-bg: linear-gradient(180deg, #34D399 0%, #059669 100%);
+            --btn-cta-hover: linear-gradient(180deg, #6EE7B7 0%, #10B981 100%);
+            --btn-cta-shadow: #047857;
+            --btn-cta-text: #FFFFFF;
+            --map-answered-bg: #059669;
+            --map-answered-border: #047857;
+            --map-answered-text: #FFFFFF;
+            --map-current-border: #059669;
+        }
+        [data-theme="lavender"] {
+            --bg-page: #F5F3FF;
+            --bg-runner: #F8F7FF;
+            --banner-bg: linear-gradient(90deg, #EDE9FE 0%, #F5F3FF 55%, #EDE9FE 100%);
+            --banner-border: #A78BFA;
+            --banner-shadow: rgba(139, 92, 246, 0.12);
+            --accent-primary: #7C3AED;
+            --accent-hover: #6D28D9;
+            --accent-soft: #EDE9FE;
+            --accent-soft-border: #DDD6FE;
+            --accent-text: #5B21B6;
+            --btn-cta-bg: linear-gradient(180deg, #A78BFA 0%, #7C3AED 100%);
+            --btn-cta-hover: linear-gradient(180deg, #C4B5FD 0%, #8B5CF6 100%);
+            --btn-cta-shadow: #5B21B6;
+            --btn-cta-text: #FFFFFF;
+            --map-answered-bg: #7C3AED;
+            --map-answered-border: #6D28D9;
+            --map-answered-text: #FFFFFF;
+            --map-current-border: #7C3AED;
+        }
+        [data-theme="amber"] {
+            --bg-page: #F8FAFC;
+            --bg-runner: #F9FAFB;
+            --banner-bg: linear-gradient(90deg, #EEF4FF 0%, #F4F7FF 55%, #EEF4FF 100%);
+            --banner-border: #93B4FD;
+            --banner-shadow: rgba(59, 130, 246, 0.06);
+            --accent-primary: #2563EB;
+            --accent-hover: #1D4ED8;
+            --accent-soft: #EFF6FF;
+            --accent-soft-border: #BFDBFE;
+            --accent-text: #1E40AF;
+            --btn-cta-bg: linear-gradient(180deg, #F7D46E 0%, #ECC14E 100%);
+            --btn-cta-hover: linear-gradient(180deg, #F9DC82 0%, #F0C758 100%);
+            --btn-cta-shadow: #D4A42B;
+            --btn-cta-text: #0F172A;
+            --map-answered-bg: #E5B73B;
+            --map-answered-border: #D4A42B;
+            --map-answered-text: #0F172A;
+            --map-current-border: #E5B73B;
+        }
+        [data-theme="midnight"] {
+            --bg-page: #0F172A;
+            --bg-runner: #0B1120;
+            --banner-bg: linear-gradient(90deg, #1E293B 0%, #0F172A 55%, #1E293B 100%);
+            --banner-border: #38BDF8;
+            --banner-shadow: rgba(56, 189, 248, 0.15);
+            --accent-primary: #38BDF8;
+            --accent-hover: #7DD3FC;
+            --accent-soft: #1E293B;
+            --accent-soft-border: #334155;
+            --accent-text: #7DD3FC;
+            --btn-cta-bg: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+            --btn-cta-hover: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 100%);
+            --btn-cta-shadow: #0369A1;
+            --btn-cta-text: #FFFFFF;
+            --map-answered-bg: #0284C7;
+            --map-answered-border: #38BDF8;
+            --map-answered-text: #FFFFFF;
+            --map-current-border: #38BDF8;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: #0F172A;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s ease;
+        }
+        .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        /* Primary CTA tactile gloss */
+        .btn-amber-gloss {
+            background: var(--btn-cta-bg);
+            box-shadow: 0 2px 0 var(--btn-cta-shadow), 0 4px 12px rgba(15, 23, 42, 0.12);
+            border: 1px solid var(--btn-cta-shadow);
+            color: var(--btn-cta-text);
+        }
+        .btn-amber-gloss:hover:not(:disabled) {
+            background: var(--btn-cta-hover);
+            transform: translateY(-1px);
+        }
+        .btn-amber-gloss:active:not(:disabled) {
+            transform: translateY(1px);
+            box-shadow: 0 1px 0 var(--btn-cta-shadow);
+        }
+        /* Option hover & selection */
+        .option-card {
+            transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .option-card:hover {
+            border-color: #CBD5E1;
+            background-color: #F8FAFC;
+        }
+        .option-card.selected {
+            border-color: var(--accent-primary);
+            background-color: var(--accent-soft);
+            box-shadow: 0 0 0 1px var(--accent-primary);
+        }
+        .option-card.selected .option-badge {
+            background-color: var(--accent-primary);
+            color: #FFFFFF;
+            border-color: var(--accent-primary);
+        }
+        /* Banner matching screenshot with dynamic theme support */
+        .activity-banner {
+            background: var(--banner-bg);
+            border: 1.5px solid var(--banner-border);
+            box-shadow: 0 2px 10px var(--banner-shadow);
+        }
+        .theme-accent-text {
+            color: var(--accent-primary);
+        }
+        .theme-badge-soft {
+            background-color: var(--accent-soft);
+            color: var(--accent-text);
+            border-color: var(--accent-soft-border);
+        }
+        /* Midnight Dark Mode surface overrides */
+        [data-theme="midnight"] header,
+        [data-theme="midnight"] .surface-card,
+        [data-theme="midnight"] #setupView .bg-white,
+        [data-theme="midnight"] #runnerView .bg-white,
+        [data-theme="midnight"] #reportView .bg-white,
+        [data-theme="midnight"] #loadingView .bg-white {
+            background-color: #1E293B !important;
+            border-color: #334155 !important;
+            color: #F8FAFC !important;
+        }
+        [data-theme="midnight"] #runnerView {
+            background-color: var(--bg-runner) !important;
+        }
+        [data-theme="midnight"] #reportView {
+            background-color: var(--bg-page) !important;
+        }
+        [data-theme="midnight"] .text-slate-900,
+        [data-theme="midnight"] .text-slate-800 {
+            color: #F1F5F9 !important;
+        }
+        [data-theme="midnight"] .text-slate-600,
+        [data-theme="midnight"] .text-slate-500,
+        [data-theme="midnight"] .text-slate-700 {
+            color: #94A3B8 !important;
+        }
+        [data-theme="midnight"] .bg-slate-50,
+        [data-theme="midnight"] .bg-slate-100 {
+            background-color: #0F172A !important;
+            border-color: #334155 !important;
+        }
+        [data-theme="midnight"] select,
+        [data-theme="midnight"] input {
+            background-color: #0F172A !important;
+            border-color: #334155 !important;
+            color: #F8FAFC !important;
+        }
+        [data-theme="midnight"] .option-card:hover {
+            background-color: #263348 !important;
+        }
+        [data-theme="midnight"] .option-card.selected {
+            background-color: rgba(56, 189, 248, 0.16) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col" data-theme="sky">
+
+    <!-- Toast / Inline Message Container (Replaces alert/confirm) -->
+    <div id="toastBanner" class="fixed top-4 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-3 transition-all">
+        <i data-lucide="info" class="w-4 h-4 text-sky-400 shrink-0"></i>
+        <span id="toastText">Notification</span>
+    </div>
+
+    <!-- Custom Modal for Quit Confirmation -->
+    <div id="quitModal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold text-slate-900">Quit Current Activity?</h3>
+            </div>
+            <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                You have answered <span id="quitAnsweredCount" class="font-semibold text-slate-900">0</span> questions so far. Would you like to submit now to view your performance report, or return to the topic lobby?
+            </p>
+            <div class="flex flex-wrap items-center justify-end gap-2.5">
+                <button type="button" onclick="closeQuitModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+                    Keep Practicing
+                </button>
+                <button type="button" onclick="exitToLobby()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-sm font-semibold text-slate-700 hover:bg-slate-200 transition">
+                    Discard & Exit
+                </button>
+                <button type="button" onclick="finishAssignment()" class="btn-amber-gloss px-4 py-2.5 rounded-xl text-sm font-bold text-slate-900 transition">
+                    Submit & View Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW 1: ASSIGNMENT BUILDER & SYLLABUS LOBBY ==================== -->
+    <div id="setupView" class="flex-1 flex flex-col">
+        <!-- Top Header -->
+        <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full border-2 border-sky-400 bg-sky-50 flex items-center justify-center font-extrabold text-xs tracking-tight text-slate-900 shadow-xs">
+                        HW/CW
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg tracking-tight text-slate-900">MathPulse</span>
+                        <span class="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 rounded-full theme-badge-soft border">Grades 6 – 10</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3 text-xs font-medium text-slate-500">
+                    <!-- Theme Switcher Pill -->
+                    <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-100 border border-slate-200/80" title="Switch Portal Theme">
+                        <i data-lucide="palette" class="w-3.5 h-3.5 text-slate-500 hidden sm:inline"></i>
+                        <button type="button" onclick="setTheme('sky')" data-theme-btn="sky" title="Sky Theme (Default)" class="theme-dot w-4 h-4 rounded-full bg-sky-400 ring-2 ring-offset-1 ring-sky-600 transition cursor-pointer"></button>
+                        <button type="button" onclick="setTheme('emerald')" data-theme-btn="emerald" title="Emerald Theme" class="theme-dot w-4 h-4 rounded-full bg-emerald-400 opacity-70 hover:opacity-100 transition cursor-pointer"></button>
+                        <button type="button" onclick="setTheme('lavender')" data-theme-btn="lavender" title="Lavender Theme" class="theme-dot w-4 h-4 rounded-full bg-violet-400 opacity-70 hover:opacity-100 transition cursor-pointer"></button>
+                        <button type="button" onclick="setTheme('amber')" data-theme-btn="amber" title="Classic Amber Theme" class="theme-dot w-4 h-4 rounded-full bg-amber-400 opacity-70 hover:opacity-100 transition cursor-pointer"></button>
+                        <button type="button" onclick="setTheme('midnight')" data-theme-btn="midnight" title="Midnight Dark Theme" class="theme-dot w-4 h-4 rounded-full bg-slate-800 opacity-70 hover:opacity-100 transition cursor-pointer"></button>
+                    </div>
+                    <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Gemini AI Ready
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Setup Content -->
+        <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 pb-28 flex-1">
+            <!-- Hero Configuration Card -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-8 mb-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+                    <div>
+                        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                            Mathematics Exercise Portal
+                        </h1>
+                        <p class="text-slate-500 text-sm sm:text-base mt-1">
+                            Select Homework (HW) or Classwork (CW), choose a grade and syllabus topics, and get instant per-question timing & diagnostic insights.
+                        </p>
+                    </div>
+
+                    <!-- Mode Toggle: HOMEWORK vs CLASSWORK -->
+                    <div class="inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200/70 self-start">
+                        <button type="button" id="modeHwBtn" onclick="setMode('HOMEWORK')"
+                            class="px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-900 shadow-xs">
+                            <span class="w-6 h-6 rounded-full border border-amber-400 bg-amber-50 text-[10px] font-extrabold flex items-center justify-center">HW</span>
+                            Homework
+                        </button>
+                        <button type="button" id="modeCwBtn" onclick="setMode('CLASSWORK')"
+                            class="px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:text-slate-900">
+                            <span class="w-6 h-6 rounded-full border border-blue-400 bg-blue-50 text-[10px] font-extrabold flex items-center justify-center text-blue-700">CW</span>
+                            Classwork
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls Grid: Grade, Question Count, Difficulty -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-6">
+                    <!-- Grade Selector -->
+                    <div class="md:col-span-6">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Select Grade Level</label>
+                        <div class="grid grid-cols-5 gap-2" id="gradeTabs">
+                            <button type="button" onclick="selectGrade(6)" data-grade="6" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition">Grade 6</button>
+                            <button type="button" onclick="selectGrade(7)" data-grade="7" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition">Grade 7</button>
+                            <button type="button" onclick="selectGrade(8)" data-grade="8" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition">Grade 8</button>
+                            <button type="button" onclick="selectGrade(9)" data-grade="9" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition">Grade 9</button>
+                            <button type="button" onclick="selectGrade(10)" data-grade="10" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition">Grade 10</button>
+                        </div>
+                    </div>
+
+                    <!-- Question Count -->
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Activities Count</label>
+                        <select id="questionCountSelect" class="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="5">5 Questions (Quick Drill)</option>
+                            <option value="10">10 Questions (Standard)</option>
+                            <option value="15" selected>15 Questions (Full Set)</option>
+                            <option value="20">20 Questions (Mastery)</option>
+                        </select>
+                    </div>
+
+                    <!-- Difficulty Level -->
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Difficulty Level</label>
+                        <select id="difficultySelect" class="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="Foundation">Foundation (Concept Check)</option>
+                            <option value="Mixed" selected>Standard (Exam Level)</option>
+                            <option value="Challenge">Challenge (HOTS & Olympiad)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Syllabus Topics Section -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="font-display text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span id="syllabusGradeTitle">Grade 7 Mathematics Curriculum</span>
+                        <span id="topicCounterBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700">12 Topics</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Select one or multiple topics to generate a customized worksheet.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="topicSearchInput" oninput="renderTopicsGrid()" placeholder="Filter topics..."
+                            class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 w-44 sm:w-56">
+                    </div>
+                    <button type="button" onclick="selectAllTopicsForGrade()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+                        Select All
+                    </button>
+                    <button type="button" onclick="clearSelectedTopics()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-500 transition">
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Topics Cards Grid -->
+            <div id="topicsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </main>
+
+        <!-- Sticky Bottom Launch Bar -->
+        <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 py-3.5 px-4 sm:px-6 z-30">
+            <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 overflow-hidden">
+                    <span class="px-2.5 py-1 rounded-lg theme-badge-soft border font-bold text-xs shrink-0" id="selectedCountBadge">1 Topic Selected</span>
+                    <p id="selectedTopicsSummary" class="text-sm font-medium text-slate-600 truncate">Perimeter, Area & Volume</p>
+                </div>
+                <button type="button" onclick="startActivitySession()" id="startSessionBtn"
+                    class="btn-amber-gloss px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shrink-0 cursor-pointer">
+                    <span>Start Activity</span>
+                    <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW 2: LOADING OVERLAY ==================== -->
+    <div id="loadingView" class="hidden flex-1 flex-col items-center justify-center p-6 text-center">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-8 sm:p-10 max-w-md w-full">
+            <div class="w-16 h-16 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center mx-auto mb-5">
+                <i data-lucide="cpu" class="w-8 h-8 text-sky-600 animate-spin"></i>
+            </div>
+            <h2 class="font-display text-xl font-extrabold text-slate-900 mb-2">Crafting Your Math Activities</h2>
+            <p id="loadingSubtitle" class="text-sm text-slate-500 mb-6">
+                Generating curriculum-aligned questions with step-by-step solutions via Gemini AI...
+            </p>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                <div id="loadingProgressBar" class="bg-sky-500 h-full w-1/3 rounded-full transition-all duration-500"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW 3: ACTIVE EXERCISE RUNNER (EXACT REFERENCE UI) ==================== -->
+    <div id="runnerView" class="hidden flex-1 flex-col bg-[#F2FAFF]">
+        <!-- Top Header matching screenshot -->
+        <header class="bg-white border-b border-slate-100 sticky top-0 z-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <!-- Circular HW/CW Badge -->
+                    <div id="runnerBadgeCircle" class="w-9 h-9 rounded-full border-2 border-sky-400 bg-sky-50 flex items-center justify-center font-extrabold text-xs text-slate-800 tracking-tight">
+                        HW
+                    </div>
+                    <span id="runnerModeTitle" class="font-bold text-sm sm:text-base tracking-wide text-slate-800 uppercase">
+                        HOMEWORK
+                    </span>
+                    <span class="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600" id="runnerGradePill">
+                        Grade 7
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <!-- Compact Theme Switcher in Runner -->
+                    <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-100 border border-slate-200/80" title="Switch Theme">
+                        <button type="button" onclick="setTheme('sky')" data-theme-btn="sky" title="Sky Theme" class="theme-dot w-3.5 h-3.5 rounded-full bg-sky-400 ring-2 ring-offset-1 ring-sky-600 transition cursor-pointer"></button>
+                        <button type="button" onclick="setTheme('emerald')" data-theme-btn="emerald" title="Emerald Theme" class="theme-dot w-3.5 h-3.5 rounded-full bg-emerald-400 opacity-70 hover:opacity-100 transition cursor-pointer"></button>
+                        <button type="button" onclick="setTheme('lavender')" data-theme-btn="lavender" title="Lavender Theme" class="theme-dot w-3.5 h-3.5 rounded-full bg-violet-400 opacity-70 hover:opacity-100 transition cursor-pointer"></button>
+                        <button type="button" onclick="setTheme('amber')" data-theme-btn="amber" title="Classic Amber Theme" class="theme-dot w-3.5 h-3.5 rounded-full bg-amber-400 opacity-70 hover:opacity-100 transition cursor-pointer"></button>
+                        <button type="button" onclick="setTheme('midnight')" data-theme-btn="midnight" title="Midnight Dark Theme" class="theme-dot w-3.5 h-3.5 rounded-full bg-slate-800 opacity-70 hover:opacity-100 transition cursor-pointer"></button>
+                    </div>
+                    <button type="button" onclick="confirmQuitSession()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                        <span>Quit</span>
+                        <i data-lucide="x" class="w-3.5 h-3.5 text-slate-500"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Runner Container -->
+        <main class="max-w-6xl mx-auto w-full px-4 sm:px-8 py-6 flex-1">
+            <!-- Blue-bordered Activity Banner matching screenshot -->
+            <div class="activity-banner rounded-2xl px-5 sm:px-7 py-4 sm:py-5 mb-6 flex items-center justify-between gap-4">
+                <div>
+                    <div id="currentTopicLabel" class="text-xs sm:text-sm font-semibold theme-accent-text mb-1">
+                        Perimeter, Area & Volume
+                    </div>
+                    <div class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                        Activity <span id="currentActivityNum">1</span> <span class="text-slate-400 font-bold">of <span id="totalActivityNum">15</span></span>
+                    </div>
+                </div>
+
+                <div class="text-right">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">
+                        TIME TAKEN
+                    </div>
+                    <div id="questionTimerDisplay" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">
+                        0s
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Workspace: Left Question Card + Right Question Map -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Column: Question Card + Skip Link -->
+                <div class="lg:col-span-8 flex flex-col">
+                    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-6 sm:p-8">
+                        <!-- Question Prompt -->
+                        <h2 id="questionPromptText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6">
+                            Loading question...
+                        </h2>
+
+                        <!-- Optional SVG Geometry/Diagram Container if needed -->
+                        <div id="questionDiagramBox" class="hidden mb-6 p-4 rounded-xl bg-slate-50 border border-slate-100 flex justify-center"></div>
+
+                        <!-- A, B, C, D Options Stack -->
+                        <div id="optionsListContainer" class="space-y-3.5">
+                            <!-- Rendered dynamically -->
+                        </div>
+
+                        <!-- Bottom Navigation Bar inside Card: Back & Next question -->
+                        <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between gap-4">
+                            <button type="button" id="prevQuestionBtn" onclick="goToPreviousQuestion()"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold shadow-2xs disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+                                <span class="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center">
+                                    <i data-lucide="arrow-left" class="w-3 h-3"></i>
+                                </span>
+                                <span>Back</span>
+                            </button>
+
+                            <button type="button" id="nextQuestionBtn" onclick="goToNextQuestion()"
+                                class="btn-amber-gloss inline-flex items-center gap-2.5 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer">
+                                <span id="nextBtnLabel">Next question</span>
+                                <span class="w-5 h-5 rounded-full border border-current/40 flex items-center justify-center">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Skip this question action below card -->
+                    <div class="mt-4 text-center">
+                        <button type="button" onclick="skipCurrentQuestion()"
+                            class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-800 transition py-1.5 px-4 rounded-lg hover:bg-slate-200/40 cursor-pointer">
+                            Skip this question
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Question Map Card -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-base text-slate-900">Question map</h3>
+                            <span id="mapProgressRatio" class="text-xs font-bold text-slate-400">0/15</span>
+                        </div>
+
+                        <!-- 5-Column Grid of Question Number Tiles -->
+                        <div id="questionMapGrid" class="grid grid-cols-5 gap-2.5 mb-5">
+                            <!-- Rendered dynamically -->
+                        </div>
+
+                        <!-- Legend matching screenshot -->
+                        <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 font-medium">
+                            <div class="flex items-center gap-1.5">
+                                <span id="legendAnsweredDot" class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--map-answered-bg);"></span>
+                                <span>Answered</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span id="legendCurrentDot" class="w-2.5 h-2.5 rounded-full border-2 bg-white inline-block" style="border-color: var(--map-current-border);"></span>
+                                <span>Current</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span>
+                                <span>Upcoming</span>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-slate-400 text-center mt-3.5">
+                            Tap an attempted or any question to navigate to it.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== VIEW 4: DETAILED ANALYTICS & PERFORMANCE REPORT ==================== -->
+    <div id="reportView" class="hidden flex-1 flex-col bg-slate-50">
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full border-2 border-emerald-500 bg-emerald-50 flex items-center justify-center font-extrabold text-xs text-emerald-800">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-base sm:text-lg text-slate-900">Assignment Performance Report</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="retrySameTopics()"
+                        class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 transition cursor-pointer">
+                        Practice Again
+                    </button>
+                    <button type="button" onclick="returnToLobby()"
+                        class="btn-amber-gloss px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+                        New Topic
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-6xl mx-auto w-full px-4 sm:px-8 py-8 space-y-6">
+            <!-- Top KPI Summary Row -->
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs col-span-2 lg:col-span-1 flex flex-col justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Overall Score</span>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="reportScoreFraction" class="font-display text-3xl font-extrabold text-slate-900">0/15</span>
+                        <span id="reportAccuracyBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">0%</span>
+                    </div>
+                    <span id="reportModeGradeMeta" class="text-xs text-slate-500 mt-2">Grade 7 • HOMEWORK</span>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Correct
+                    </span>
+                    <div id="reportCorrectCount" class="font-display text-3xl font-extrabold text-emerald-600 mt-2">0</div>
+                    <span class="text-xs text-slate-500 mt-1 block">Accurate answers</span>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-600 flex items-center gap-1.5">
+                        <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Incorrect
+                    </span>
+                    <div id="reportWrongCount" class="font-display text-3xl font-extrabold text-rose-600 mt-2">0</div>
+                    <span class="text-xs text-slate-500 mt-1 block">Needs review</span>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600 flex items-center gap-1.5">
+                        <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i> Skipped
+                    </span>
+                    <div id="reportSkippedCount" class="font-display text-3xl font-extrabold text-amber-600 mt-2">0</div>
+                    <span class="text-xs text-slate-500 mt-1 block">Unanswered items</span>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600 flex items-center gap-1.5">
+                        <i data-lucide="clock" class="w-3.5 h-3.5"></i> Time Analytics
+                    </span>
+                    <div id="reportTotalTime" class="font-display text-3xl font-extrabold text-slate-900 mt-2">0s</div>
+                    <span id="reportAvgTime" class="text-xs text-slate-500 mt-1 block">Avg 0s / question</span>
+                </div>
+            </div>
+
+            <!-- Middle Row: Improvement Areas & Topic Mastery Breakdown -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Improvement Areas & Action Plan -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                                <i data-lucide="target" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-base text-slate-900">Focus & Improvement Areas</h3>
+                                <p class="text-xs text-slate-500">Diagnostic insights based on accuracy & response speed</p>
+                            </div>
+                        </div>
+
+                        <div id="improvementAreasList" class="space-y-3">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <div id="practiceWeakBox" class="mt-6 pt-4 border-t border-slate-100 hidden">
+                        <button type="button" onclick="practiceWeakTopics()"
+                            class="w-full btn-amber-gloss py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-slate-900 flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="zap" class="w-4 h-4"></i>
+                            <span>Practice Weak Areas Now</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Topic-wise Accuracy & Time Breakdown -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-2xs">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-display font-bold text-base text-slate-900">Topic-Wise Performance & Pacing</h3>
+                            <p class="text-xs text-slate-500">Breakdown of score and average time spent per topic</p>
+                        </div>
+                    </div>
+                    <div id="topicBreakdownContainer" class="space-y-4">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Question-by-Question Review Log -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Question-by-Question Review</h3>
+                        <p class="text-xs text-slate-500">Inspect every activity, your selected option, time spent, and step-by-step solution.</p>
+                    </div>
+                    <!-- Filter Pills -->
+                    <div class="inline-flex p-1 bg-slate-100 rounded-xl text-xs font-bold self-start">
+                        <button type="button" onclick="filterReportItems('ALL')" data-filter="ALL" class="report-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs">All</button>
+                        <button type="button" onclick="filterReportItems('WRONG')" data-filter="WRONG" class="report-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Wrong & Skipped</button>
+                        <button type="button" onclick="filterReportItems('CORRECT')" data-filter="CORRECT" class="report-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Correct</button>
+                    </div>
+                </div>
+
+                <div id="detailedReviewList" class="space-y-4">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. COMPLETE GRADE 6 TO 10 MATHEMATICS CURRICULUM DATABASE
+        // =========================================================================
+        const CURRICULUM_TOPICS = {
+            6: [
+                { id: 'g6-knowing-numbers', name: 'Knowing Our Numbers', tag: 'Number System', desc: 'Place value, estimation, Roman numerals & large numbers' },
+                { id: 'g6-whole-numbers', name: 'Whole Numbers & Properties', tag: 'Number System', desc: 'Number line, closure, commutativity & distributive laws' },
+                { id: 'g6-playing-numbers', name: 'Playing with Numbers', tag: 'Number Theory', desc: 'Factors, multiples, prime factorization, HCF & LCM' },
+                { id: 'g6-integers', name: 'Integers', tag: 'Number System', desc: 'Negative numbers, ordering integers & integer addition/subtraction' },
+                { id: 'g6-fractions', name: 'Fractions', tag: 'Arithmetic', desc: 'Proper, improper, equivalent fractions & operations' },
+                { id: 'g6-decimals', name: 'Decimals', tag: 'Arithmetic', desc: 'Tenths, hundredths, comparing & adding/subtracting decimals' },
+                { id: 'g6-algebra-intro', name: 'Introduction to Algebra', tag: 'Algebra', desc: 'Variables, matchstick patterns & simple algebraic expressions' },
+                { id: 'g6-ratio-proportion', name: 'Ratio and Proportion', tag: 'Commercial Math', desc: 'Comparing quantities, equivalent ratios & unitary method' },
+                { id: 'g6-basic-geometry', name: 'Basic Geometrical Ideas', tag: 'Geometry', desc: 'Points, lines, rays, angles, triangles, quadrilaterals & circles' },
+                { id: 'g6-elementary-shapes', name: 'Understanding Elementary Shapes', tag: 'Geometry', desc: 'Angle measurement, perpendicular lines, polygons & 3D shapes' },
+                { id: 'g6-mensuration', name: 'Mensuration: Perimeter & Area', tag: 'Mensuration', desc: 'Perimeter & area of rectangles, squares & regular polygons' },
+                { id: 'g6-data-handling', name: 'Data Handling', tag: 'Statistics', desc: 'Tally marks, pictographs & interpreting bar graphs' }
+            ],
+            7: [
+                { id: 'g7-integers', name: 'Integers & Operations', tag: 'Number System', desc: 'Multiplication & division of integers and sign rules' },
+                { id: 'g7-fractions-decimals', name: 'Fractions and Decimals', tag: 'Arithmetic', desc: 'Multiplying & dividing fractions and decimal numbers' },
+                { id: 'g7-rational-numbers', name: 'Rational Numbers', tag: 'Number System', desc: 'Standard form, comparison & operations on rational numbers' },
+                { id: 'g7-exponents', name: 'Exponents and Powers', tag: 'Algebra', desc: 'Laws of exponents, scientific notation & prime power form' },
+                { id: 'g7-algebraic-expr', name: 'Algebraic Expressions', tag: 'Algebra', desc: 'Terms, coefficients, like/unlike terms & polynomial addition' },
+                { id: 'g7-simple-equations', name: 'Simple Linear Equations', tag: 'Algebra', desc: 'Transposition method & real-world linear equation word problems' },
+                { id: 'g7-comparing-quantities', name: 'Comparing Quantities', tag: 'Commercial Math', desc: 'Percentages, profit & loss, discount & simple interest' },
+                { id: 'g7-lines-angles', name: 'Lines and Angles', tag: 'Geometry', desc: 'Complementary, supplementary, vertical & transversal angles' },
+                { id: 'g7-triangles', name: 'The Triangle and Its Properties', tag: 'Geometry', desc: 'Angle sum, exterior angle property & Pythagoras theorem' },
+                { id: 'g7-mensuration', name: 'Perimeter, Area & Volume', tag: 'Mensuration', desc: 'Area of parallelograms, triangles, circles & composite shapes' },
+                { id: 'g7-symmetry', name: 'Symmetry & Solid Shapes', tag: 'Geometry', desc: 'Lines of symmetry, rotational symmetry & Euler’s formula' },
+                { id: 'g7-data-handling', name: 'Data Handling & Probability', tag: 'Statistics', desc: 'Mean, median, mode, double bar graphs & basic chance' }
+            ],
+            8: [
+                { id: 'g8-rational-numbers', name: 'Rational Numbers & Properties', tag: 'Number System', desc: 'Distributive property, additive/multiplicative inverses' },
+                { id: 'g8-linear-equations', name: 'Linear Equations in One Variable', tag: 'Algebra', desc: 'Solving equations with variables on both sides & applications' },
+                { id: 'g8-quadrilaterals', name: 'Understanding Quadrilaterals', tag: 'Geometry', desc: 'Polygon angle sums, parallelograms, rhombuses, kites & trapezia' },
+                { id: 'g8-squares-roots', name: 'Squares and Square Roots', tag: 'Number Theory', desc: 'Pythagorean triplets, prime factorization & long division roots' },
+                { id: 'g8-cubes-roots', name: 'Cubes and Cube Roots', tag: 'Number Theory', desc: 'Hardy-Ramanujan numbers, perfect cubes & cube root estimation' },
+                { id: 'g8-comparing-quantities', name: 'Compound Interest & Percentages', tag: 'Commercial Math', desc: 'GST/tax, compound interest annually & half-yearly' },
+                { id: 'g8-algebraic-identities', name: 'Algebraic Expressions & Identities', tag: 'Algebra', desc: 'Multiplying polynomials & standard algebraic identities' },
+                { id: 'g8-factorisation', name: 'Factorisation', tag: 'Algebra', desc: 'Common factors, regrouping, identities & splitting middle term' },
+                { id: 'g8-mensuration', name: 'Mensuration: Surface Area & Volume', tag: 'Mensuration', desc: 'Area of trapezium/polygons, TSA, LSA & volume of cube, cuboid, cylinder' },
+                { id: 'g8-exponents-powers', name: 'Exponents with Negative Powers', tag: 'Algebra', desc: 'Negative integer exponents & standard form of very small numbers' },
+                { id: 'g8-direct-inverse', name: 'Direct and Inverse Proportions', tag: 'Commercial Math', desc: 'Direct variation, inverse variation & time-work problems' },
+                { id: 'g8-graphs-data', name: 'Introduction to Graphs & Probability', tag: 'Data & Graphs', desc: 'Cartesian coordinates, linear graphs, pie charts & probability' }
+            ],
+            9: [
+                { id: 'g9-number-systems', name: 'Number Systems (Real Numbers)', tag: 'Number System', desc: 'Irrational numbers, surds, rationalization & real exponents' },
+                { id: 'g9-polynomials', name: 'Polynomials', tag: 'Algebra', desc: 'Zeros of polynomial, Remainder & Factor Theorems, cubic identities' },
+                { id: 'g9-coordinate-geometry', name: 'Coordinate Geometry', tag: 'Coordinate Geometry', desc: 'Cartesian plane, quadrants, abscissa, ordinate & plotting points' },
+                { id: 'g9-linear-two-var', name: 'Linear Equations in Two Variables', tag: 'Algebra', desc: 'Standard form ax + by + c = 0, solutions & lines parallel to axes' },
+                { id: 'g9-lines-angles', name: 'Lines and Angles', tag: 'Geometry', desc: 'Linear pair axiom, parallel lines & transversal angle theorems' },
+                { id: 'g9-triangles-congruence', name: 'Triangles & Congruence', tag: 'Geometry', desc: 'SAS, ASA, AAS, SSS, RHS congruence & triangle inequalities' },
+                { id: 'g9-quadrilaterals', name: 'Quadrilaterals & Mid-Point Theorem', tag: 'Geometry', desc: 'Properties of parallelograms & Mid-Point Theorem applications' },
+                { id: 'g9-circles', name: 'Circles', tag: 'Geometry', desc: 'Chords, perpendicular from center, cyclic quadrilaterals & subtended angles' },
+                { id: 'g9-herons-formula', name: 'Heron’s Formula', tag: 'Mensuration', desc: 'Semi-perimeter and area of scalene & composite triangles' },
+                { id: 'g9-surface-volumes', name: 'Surface Areas and Volumes', tag: 'Mensuration', desc: 'Right circular cones, spheres & hemispheres surface area & volume' },
+                { id: 'g9-statistics', name: 'Statistics', tag: 'Statistics', desc: 'Bar graphs, histograms with varying widths & frequency polygons' }
+            ],
+            10: [
+                { id: 'g10-real-numbers', name: 'Real Numbers', tag: 'Number System', desc: 'Fundamental Theorem of Arithmetic, HCF × LCM & irrationality proofs' },
+                { id: 'g10-polynomials', name: 'Polynomials', tag: 'Algebra', desc: 'Geometrical meaning of zeros & relationship between zeros and coefficients' },
+                { id: 'g10-pair-linear', name: 'Pair of Linear Equations in 2 Variables', tag: 'Algebra', desc: 'Consistency conditions, substitution & elimination methods' },
+                { id: 'g10-quadratic', name: 'Quadratic Equations', tag: 'Algebra', desc: 'Factorization, quadratic formula, discriminant & nature of roots' },
+                { id: 'g10-arithmetic-prog', name: 'Arithmetic Progressions (AP)', tag: 'Algebra', desc: 'nth term (an), sum of first n terms (Sn) & real-life AP series' },
+                { id: 'g10-triangles-similarity', name: 'Triangles & Similarity', tag: 'Geometry', desc: 'Basic Proportionality Theorem (Thales), AAA, SAS & SSS similarity' },
+                { id: 'g10-coordinate-geom', name: 'Coordinate Geometry', tag: 'Coordinate Geometry', desc: 'Distance formula, section formula & mid-point coordinates' },
+                { id: 'g10-trigonometry-intro', name: 'Introduction to Trigonometry', tag: 'Trigonometry', desc: 'Trigonometric ratios, standard angles (0°–90°) & trig identities' },
+                { id: 'g10-heights-distances', name: 'Applications of Trigonometry', tag: 'Trigonometry', desc: 'Angles of elevation and depression, towers & shadow heights' },
+                { id: 'g10-circles-tangents', name: 'Circles (Tangents)', tag: 'Geometry', desc: 'Tangent perpendicularity to radius & equal tangents from external point' },
+                { id: 'g10-areas-circles', name: 'Areas Related to Circles', tag: 'Mensuration', desc: 'Length of arc, area of sector and segment of a circle' },
+                { id: 'g10-surface-volumes', name: 'Surface Areas and Volumes', tag: 'Mensuration', desc: 'Combinations of solids: cylinders, cones, spheres & frustums' },
+                { id: 'g10-statistics', name: 'Statistics (Grouped Data)', tag: 'Statistics', desc: 'Mean (direct/assumed), median & mode of grouped frequency tables' },
+                { id: 'g10-probability', name: 'Probability', tag: 'Probability', desc: 'Classical probability: cards, dice, coins & complementary events' }
+            ]
+        };
+
+        // =========================================================================
+        // 2. APPLICATION STATE
+        // =========================================================================
+        let state = {
+            theme: 'sky', // 'sky' (default) | 'emerald' | 'lavender' | 'amber' | 'midnight'
+            mode: 'HOMEWORK', // 'HOMEWORK' | 'CLASSWORK'
+            grade: 7,
+            selectedTopicIds: new Set(['g7-mensuration']),
+            questionCount: 15,
+            difficulty: 'Mixed',
+            questions: [],
+            currentIndex: 0,
+            userAnswers: [],     // index 0..3 or null
+            skippedFlags: [],    // boolean
+            timeSpentSeconds: [],// integer seconds per question
+            timerInterval: null,
+            weakTopicIds: []
+        };
+
+        // =========================================================================
+        // 3. INITIALIZATION, THEME SWITCHER & LOBBY INTERACTIONS
+        // =========================================================================
+        window.onload = () => {
+            lucide.createIcons();
+            const savedTheme = localStorage.getItem('mathpulse_theme') || 'sky';
+            setTheme(savedTheme);
+            selectGrade(7);
+        };
+
+        function setTheme(themeName) {
+            state.theme = themeName;
+            document.body.setAttribute('data-theme', themeName);
+            localStorage.setItem('mathpulse_theme', themeName);
+
+            const ringColors = {
+                sky: 'ring-sky-600',
+                emerald: 'ring-emerald-600',
+                lavender: 'ring-violet-600',
+                amber: 'ring-amber-500',
+                midnight: 'ring-sky-400'
+            };
+
+            document.querySelectorAll('.theme-dot').forEach(dot => {
+                const t = dot.dataset.themeBtn;
+                dot.classList.remove('ring-2', 'ring-offset-1', 'ring-sky-600', 'ring-emerald-600', 'ring-violet-600', 'ring-amber-500', 'ring-sky-400', 'opacity-70');
+                if (t === themeName) {
+                    dot.classList.add('ring-2', 'ring-offset-1', ringColors[t]);
+                } else {
+                    dot.classList.add('opacity-70');
+                }
+            });
+
+            // Re-render active views if currently visible so dynamic Tailwind/style states sync
+            if (!document.getElementById('setupView').classList.contains('hidden')) {
+                selectGrade(state.grade);
+            }
+            if (!document.getElementById('runnerView').classList.contains('hidden') && state.questions.length > 0) {
+                renderQuestionMap();
+            }
+        }
+
+        function setMode(mode) {
+            state.mode = mode;
+            const hwBtn = document.getElementById('modeHwBtn');
+            const cwBtn = document.getElementById('modeCwBtn');
+            if (mode === 'HOMEWORK') {
+                hwBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-900 shadow-xs';
+                cwBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:text-slate-900';
+            } else {
+                cwBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-900 shadow-xs';
+                hwBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:text-slate-900';
+            }
+        }
+
+        function selectGrade(grade) {
+            state.grade = grade;
+            const activeGradeClasses = {
+                sky: 'border-sky-600 bg-sky-50 text-sky-700',
+                emerald: 'border-emerald-600 bg-emerald-50 text-emerald-700',
+                lavender: 'border-violet-600 bg-violet-50 text-violet-700',
+                amber: 'border-blue-600 bg-blue-50 text-blue-700',
+                midnight: 'border-sky-400 bg-sky-950/60 text-sky-300'
+            }[state.theme] || 'border-sky-600 bg-sky-50 text-sky-700';
+
+            document.querySelectorAll('.grade-tab').forEach(btn => {
+                const g = parseInt(btn.dataset.grade, 10);
+                if (g === grade) {
+                    btn.className = `grade-tab py-2.5 px-3 rounded-xl text-sm font-extrabold border-2 transition cursor-pointer ${activeGradeClasses}`;
+                } else {
+                    btn.className = 'grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer';
+                }
+            });
+
+            // Default select first topic of grade if none from this grade is selected
+            const gradeTopicIds = CURRICULUM_TOPICS[grade].map(t => t.id);
+            const hasCurrentGradeSelection = [...state.selectedTopicIds].some(id => gradeTopicIds.includes(id));
+            if (!hasCurrentGradeSelection) {
+                state.selectedTopicIds.clear();
+                // Pick Mensuration on Grade 7 by default to showcase the reference example
+                if (grade === 7) {
+                    state.selectedTopicIds.add('g7-mensuration');
+                } else {
+                    state.selectedTopicIds.add(gradeTopicIds[0]);
+                }
+            }
+
+            document.getElementById('syllabusGradeTitle').textContent = `Grade ${grade} Mathematics Curriculum`;
+            document.getElementById('topicCounterBadge').textContent = `${CURRICULUM_TOPICS[grade].length} Topics`;
+            renderTopicsGrid();
+            updateSelectedSummary();
+        }
+
+        function renderTopicsGrid() {
+            const query = document.getElementById('topicSearchInput').value.trim().toLowerCase();
+            const topics = CURRICULUM_TOPICS[state.grade].filter(t =>
+                t.name.toLowerCase().includes(query) ||
+                t.tag.toLowerCase().includes(query) ||
+                t.desc.toLowerCase().includes(query)
+            );
+
+            const grid = document.getElementById('topicsGrid');
+            const selectedCardStyle = {
+                sky: { card: 'border-sky-500 bg-sky-50/60', tag: 'bg-sky-100 text-sky-800', check: 'bg-sky-600 border-sky-600' },
+                emerald: { card: 'border-emerald-500 bg-emerald-50/60', tag: 'bg-emerald-100 text-emerald-800', check: 'bg-emerald-600 border-emerald-600' },
+                lavender: { card: 'border-violet-500 bg-violet-50/60', tag: 'bg-violet-100 text-violet-800', check: 'bg-violet-600 border-violet-600' },
+                amber: { card: 'border-blue-600 bg-blue-50/50', tag: 'bg-blue-100 text-blue-800', check: 'bg-blue-600 border-blue-600' },
+                midnight: { card: 'border-sky-400 bg-sky-950/40', tag: 'bg-sky-900/70 text-sky-300', check: 'bg-sky-500 border-sky-500' }
+            }[state.theme] || { card: 'border-sky-500 bg-sky-50/60', tag: 'bg-sky-100 text-sky-800', check: 'bg-sky-600 border-sky-600' };
+
+            grid.innerHTML = topics.map(topic => {
+                const isSelected = state.selectedTopicIds.has(topic.id);
+                return `
+                    <div onclick="toggleTopic('${topic.id}')"
+                        class="p-4 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between ${
+                            isSelected
+                                ? `${selectedCardStyle.card} shadow-xs`
+                                : 'border-slate-200/90 bg-white hover:border-slate-300'
+                        }">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
+                                    isSelected ? selectedCardStyle.tag : 'bg-slate-100 text-slate-600'
+                                }">${topic.tag}</span>
+                                <div class="w-5 h-5 rounded-md flex items-center justify-center border ${
+                                    isSelected ? `${selectedCardStyle.check} text-white` : 'border-slate-300 bg-white'
+                                }">
+                                    ${isSelected ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                                </div>
+                            </div>
+                            <h3 class="font-bold text-sm text-slate-900 leading-snug">${topic.name}</h3>
+                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${topic.desc}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleTopic(topicId) {
+            if (state.selectedTopicIds.has(topicId)) {
+                state.selectedTopicIds.delete(topicId);
+            } else {
+                state.selectedTopicIds.add(topicId);
+            }
+            renderTopicsGrid();
+            updateSelectedSummary();
+        }
+
+        function selectAllTopicsForGrade() {
+            CURRICULUM_TOPICS[state.grade].forEach(t => state.selectedTopicIds.add(t.id));
+            renderTopicsGrid();
+            updateSelectedSummary();
+        }
+
+        function clearSelectedTopics() {
+            state.selectedTopicIds.clear();
+            renderTopicsGrid();
+            updateSelectedSummary();
+        }
+
+        function getSelectedTopicsObjects() {
+            const allTopics = CURRICULUM_TOPICS[state.grade];
+            return allTopics.filter(t => state.selectedTopicIds.has(t.id));
+        }
+
+        function updateSelectedSummary() {
+            const selected = getSelectedTopicsObjects();
+            const badge = document.getElementById('selectedCountBadge');
+            const summary = document.getElementById('selectedTopicsSummary');
+            badge.textContent = `${selected.length} Topic${selected.length === 1 ? '' : 's'} Selected`;
+            summary.textContent = selected.length > 0
+                ? selected.map(t => t.name).join(' • ')
+                : 'Please select at least one mathematics topic above';
+        }
+
+        function showToast(message) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastText').textContent = message;
+            banner.classList.remove('hidden');
+            setTimeout(() => banner.classList.add('hidden'), 3600);
+        }
+
+        // =========================================================================
+        // 4. GEMINI API QUESTION GENERATOR + OFFLINE PROCEDURAL MATH ENGINE
+        // =========================================================================
+        async function startActivitySession() {
+            const selectedTopics = getSelectedTopicsObjects();
+            if (selectedTopics.length === 0) {
+                showToast('Please select at least one mathematics topic to begin.');
+                return;
+            }
+
+            state.questionCount = parseInt(document.getElementById('questionCountSelect').value, 10);
+            state.difficulty = document.getElementById('difficultySelect').value;
+
+            // Switch to Loading View
+            document.getElementById('setupView').classList.add('hidden');
+            document.getElementById('reportView').classList.add('hidden');
+            document.getElementById('loadingView').classList.remove('hidden');
+            document.getElementById('loadingView').classList.add('flex');
+            document.getElementById('loadingProgressBar').style.width = '45%';
+
+            let generatedQuestions = [];
+            try {
+                generatedQuestions = await fetchQuestionsFromGemini(
+                    state.grade,
+                    state.mode,
+                    selectedTopics,
+                    state.questionCount,
+                    state.difficulty
+                );
+            } catch (err) {
+                // Fallback gracefully to offline procedural math generator
+                generatedQuestions = buildProceduralMathQuestions(
+                    state.grade,
+                    selectedTopics,
+                    state.questionCount,
+                    state.difficulty
+                );
+            }
+
+            if (!generatedQuestions || generatedQuestions.length === 0) {
+                generatedQuestions = buildProceduralMathQuestions(
+                    state.grade,
+                    selectedTopics,
+                    state.questionCount,
+                    state.difficulty
+                );
+            }
+
+            document.getElementById('loadingProgressBar').style.width = '100%';
+
+            setTimeout(() => {
+                initializeRunnerWithQuestions(generatedQuestions);
+            }, 300);
+        }
+
+        async function fetchQuestionsFromGemini(grade, mode, topics, count, difficulty) {
+            const apiKey = ""; // Canvas runtime injects API key automatically
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const topicNames = topics.map(t => `${t.name} (${t.desc})`).join('; ');
+            const prompt = `Generate exactly ${count} multiple-choice mathematics questions for Grade ${grade} (${mode} activity, difficulty: ${difficulty}).
+Distribute questions evenly across these selected topics: ${topicNames}.
+Requirements:
+- Each question must test conceptual understanding, problem-solving, or formula application appropriate for Grade ${grade}.
+- Use clear Unicode math symbols (×, ÷, ², ³, π, √, ∠, °, ½, ¼) instead of raw LaTeX backslashes.
+- Provide 4 distinct options (A, B, C, D) with only 1 strictly correct answer.
+- Include a concise, clear step-by-step explanation for the correct answer.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                topicName: { type: "STRING" },
+                                question: { type: "STRING" },
+                                options: {
+                                    type: "ARRAY",
+                                    items: { type: "STRING" }
+                                },
+                                correctIndex: { type: "INTEGER" },
+                                explanation: { type: "STRING" }
+                            },
+                            required: ["topicName", "question", "options", "correctIndex", "explanation"]
+                        }
+                    }
+                }
+            };
+
+            // Exponential backoff retry wrapper (1s, 2s)
+            const delays = [1000, 2000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error('API non-200');
+                    const data = await response.json();
+                    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!rawText) throw new Error('Empty response');
+
+                    const parsed = JSON.parse(rawText);
+                    if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('Invalid JSON array');
+
+                    // Normalize and attach topicId for accurate analytics
+                    return parsed.slice(0, count).map((item, idx) => {
+                        const matchedTopic = topics.find(t =>
+                            item.topicName && t.name.toLowerCase().includes(item.topicName.toLowerCase().slice(0, 8))
+                        ) || topics[idx % topics.length];
+
+                        const opts = Array.isArray(item.options) && item.options.length === 4
+                            ? item.options
+                            : ['Option A', 'Option B', 'Option C', 'Option D'];
+
+                        const cIdx = (typeof item.correctIndex === 'number' && item.correctIndex >= 0 && item.correctIndex <= 3)
+                            ? item.correctIndex
+                            : 0;
+
+                        return {
+                            topicId: matchedTopic.id,
+                            topicName: matchedTopic.name,
+                            question: item.question,
+                            options: opts,
+                            correctIndex: cIdx,
+                            explanation: item.explanation || 'Apply the standard formula for this topic.'
+                        };
+                    });
+                } catch (e) {
+                    if (attempt < delays.length) {
+                        await new Promise(res => setTimeout(res, delays[attempt]));
+                    } else {
+                        throw e;
+                    }
+                }
+            }
+        }
+
+        // Comprehensive Procedural Math Fallback Engine (Guarantees 100% uptime for Grades 6-10)
+        function buildProceduralMathQuestions(grade, topics, count, difficulty) {
+            const questions = [];
+            const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+            for (let i = 0; i < count; i++) {
+                const topic = topics[i % topics.length];
+                questions.push(generateSingleProceduralQuestion(grade, topic, i, rand));
+            }
+            return questions;
+        }
+
+        function generateSingleProceduralQuestion(grade, topic, index, rand) {
+            const id = topic.id;
+
+            // Signature composite rectangle + quarter-circle problem from reference screenshot
+            if ((id.includes('mensuration') || id.includes('areas-circles')) && index === 0) {
+                return {
+                    topicId: topic.id,
+                    topicName: topic.name,
+                    question: 'Choose the method that correctly solves the area of a 28 cm by 14 cm rectangle with a quarter-circle of radius 14 cm attached outside one corner. Use π = 3.14.',
+                    options: [
+                        '28×14 + 1/4×3.14×14²',
+                        '28×14 − 1/4×3.14×14²',
+                        '28×14 + 3.14×14²',
+                        '28×14 + 1/2×3.14×14²'
+                    ],
+                    correctIndex: 0,
+                    explanation: 'Area of rectangle = length × width = 28 × 14. Since the quarter-circle is attached outside, we add 1/4 of the circle area (1/4 × π × r² = 1/4 × 3.14 × 14²).'
+                };
+            }
+
+            // Grade-specific dynamic generators
+            if (id.includes('mensuration') || id.includes('herons') || id.includes('surface') || id.includes('areas-circles')) {
+                const l = rand(12, 30);
+                const w = rand(6, 18);
+                const r = [7, 14, 21][rand(0, 2)];
+                if (index % 2 === 0) {
+                    const area = l * w;
+                    return {
+                        topicId: topic.id,
+                        topicName: topic.name,
+                        question: `A rectangular garden measures ${l} m in length and ${w} m in width. What is its total area and perimeter?`,
+                        options: [
+                            `Area = ${area} m², Perimeter = ${2 * (l + w)} m`,
+                            `Area = ${2 * (l + w)} m², Perimeter = ${area} m`,
+                            `Area = ${area} m², Perimeter = ${l + w} m`,
+                            `Area = ${area + 10} m², Perimeter = ${2 * (l + w)} m`
+                        ],
+                        correctIndex: 0,
+                        explanation: `Area = length × width = ${l} × ${w} = ${area} m². Perimeter = 2(l + w) = 2(${l} + ${w}) = ${2 * (l + w)} m.`
+                    };
+                } else {
+                    const circArea = Math.round((22 / 7) * r * r);
+                    return {
+                        topicId: topic.id,
+                        topicName: topic.name,
+                        question: `Calculate the area of a circle whose radius is ${r} cm. (Take π = 22/7)`,
+                        options: [
+                            `${circArea} cm²`,
+                            `${Math.round(2 * (22 / 7) * r)} cm²`,
+                            `${Math.round(circArea / 2)} cm²`,
+                            `${circArea + 44} cm²`
+                        ],
+                        correctIndex: 0,
+                        explanation: `Area of a circle = πr² = (22/7) × ${r} × ${r} = ${circArea} cm².`
+                    };
+                }
+            }
+
+            if (id.includes('linear') || id.includes('equations')) {
+                const a = rand(2, 8);
+                const x = rand(3, 12);
+                const b = rand(4, 20);
+                const c = a * x + b;
+                return {
+                    topicId: topic.id,
+                    topicName: topic.name,
+                    question: `Solve for x in the linear equation: ${a}x + ${b} = ${c}`,
+                    options: [
+                        `x = ${x}`,
+                        `x = ${x + 2}`,
+                        `x = ${Math.max(1, x - 1)}`,
+                        `x = ${c + b}`
+                    ],
+                    correctIndex: 0,
+                    explanation: `Subtract ${b} from both sides: ${a}x = ${c} − ${b} = ${c - b}. Divide by ${a}: x = ${(c - b) / a}.`
+                };
+            }
+
+            if (id.includes('quadratic')) {
+                const r1 = rand(2, 6);
+                const r2 = rand(3, 8);
+                const sum = r1 + r2;
+                const prod = r1 * r2;
+                return {
+                    topicId: topic.id,
+                    topicName: topic.name,
+                    question: `Find the roots of the quadratic equation: x² − ${sum}x + ${prod} = 0`,
+                    options: [
+                        `x = ${r1} and x = ${r2}`,
+                        `x = −${r1} and x = −${r2}`,
+                        `x = ${r1} and x = −${r2}`,
+                        `x = ${sum} and x = ${prod}`
+                    ],
+                    correctIndex: 0,
+                    explanation: `Factoring x² − ${sum}x + ${prod} = 0 gives (x − ${r1})(x − ${r2}) = 0, so the roots are x = ${r1} and x = ${r2}.`
+                };
+            }
+
+            if (id.includes('arithmetic-prog')) {
+                const a = rand(3, 10);
+                const d = rand(2, 6);
+                const n = rand(8, 15);
+                const nth = a + (n - 1) * d;
+                return {
+                    topicId: topic.id,
+                    topicName: topic.name,
+                    question: `Find the ${n}th term of the Arithmetic Progression (AP): ${a}, ${a + d}, ${a + 2 * d}, ...`,
+                    options: [
+                        `${nth}`,
+                        `${nth + d}`,
+                        `${a + n * d}`,
+                        `${nth - d}`
+                    ],
+                    correctIndex: 0,
+                    explanation: `Here first term a = ${a} and common difference d = ${d}. Using aₙ = a + (n − 1)d: a_${n} = ${a} + (${n} − 1)×${d} = ${nth}.`
+                };
+            }
+
+            if (id.includes('trigonometry') || id.includes('heights')) {
+                const trigBank = [
+                    {
+                        q: 'Evaluate the exact value of: sin 30° + cos 60°',
+                        opts: ['1', '1/2', '√3 / 2', '0'],
+                        c: 0,
+                        exp: 'sin 30° = 1/2 and cos 60° = 1/2. Adding them gives 1/2 + 1/2 = 1.'
+                    },
+                    {
+                        q: 'If tan θ = 3/4 for an acute angle θ, what is the value of sin θ?',
+                        opts: ['3/5', '4/5', '4/3', '5/3'],
+                        c: 0,
+                        exp: 'Opposite = 3, Adjacent = 4 ⇒ Hypotenuse = √(3² + 4²) = 5. Therefore, sin θ = Opposite/Hypotenuse = 3/5.'
+                    },
+                    {
+                        q: 'What is the simplified value of 9 sec²A − 9 tan²A?',
+                        opts: ['9', '1', '0', '9 sin²A'],
+                        c: 0,
+                        exp: 'Using the identity sec²A − tan²A = 1, we factor out 9: 9(sec²A − tan²A) = 9(1) = 9.'
+                    }
+                ];
+                const pick = trigBank[index % trigBank.length];
+                return {
+                    topicId: topic.id,
+                    topicName: topic.name,
+                    question: pick.q,
+                    options: pick.opts,
+                    correctIndex: pick.c,
+                    explanation: pick.exp
+                };
+            }
+
+            if (id.includes('coordinate')) {
+                const x1 = rand(1, 5), y1 = rand(2, 6);
+                const x2 = x1 + 3, y2 = y1 + 4;
+                return {
+                    topicId: topic.id,
+                    topicName: topic.name,
+                    question: `Find the distance between the points A(${x1}, ${y1}) and B(${x2}, ${y2}) on the Cartesian plane.`,
+                    options: ['5 units', '7 units', '25 units', '√7 units'],
+                    correctIndex: 0,
+                    explanation: `Using Distance Formula √[(x₂ − x₁)² + (y₂ − y₁)²] = √[(${x2} − ${x1})² + (${y2} − ${y1})²] = √(3² + 4²) = √25 = 5 units.`
+                };
+            }
+
+            if (id.includes('comparing') || id.includes('ratio') || id.includes('direct')) {
+                const cp = rand(4, 12) * 100;
+                const pct = [10, 15, 20, 25][rand(0, 3)];
+                const sp = cp + (cp * pct) / 100;
+                return {
+                    topicId: topic.id,
+                    topicName: topic.name,
+                    question: `A shopkeeper buys an item for ₹${cp} and sells it at a profit of ${pct}%. What is the selling price?`,
+                    options: [`₹${sp}`, `₹${cp - (cp * pct) / 100}`, `₹${cp + pct}`, `₹${sp + 50}`],
+                    correctIndex: 0,
+                    explanation: `Profit = ${pct}% of ₹${cp} = ₹${(cp * pct) / 100}. Selling Price = Cost Price + Profit = ₹${cp} + ₹${(cp * pct) / 100} = ₹${sp}.`
+                };
+            }
+
+            if (id.includes('angle') || id.includes('triangle') || id.includes('quadrilateral') || id.includes('circle') || id.includes('geometry')) {
+                const a1 = rand(45, 75);
+                const a2 = rand(35, 65);
+                const a3 = 180 - (a1 + a2);
+                return {
+                    topicId: topic.id,
+                    topicName: topic.name,
+                    question: `Two interior angles of a triangle measure ${a1}° and ${a2}°. Find the measure of the third interior angle.`,
+                    options: [`${a3}°`, `${180 - a1}°`, `${a1 + a2}°`, `${360 - (a1 + a2)}°`],
+                    correctIndex: 0,
+                    explanation: `By the Angle Sum Property of a triangle, the sum of angles is 180°. Third angle = 180° − (${a1}° + ${a2}°) = ${a3}°.`
+                };
+            }
+
+            if (id.includes('statistics') || id.includes('data') || id.includes('probability')) {
+                const n1 = rand(10, 16), n2 = rand(18, 24), n3 = rand(12, 18), n4 = rand(20, 28);
+                const sum = n1 + n2 + n3 + n4;
+                const rem = sum % 4;
+                const adjN4 = n4 + (4 - rem) % 4;
+                const mean = (n1 + n2 + n3 + adjN4) / 4;
+                return {
+                    topicId: topic.id,
+                    topicName: topic.name,
+                    question: `Find the arithmetic mean of the dataset: ${n1}, ${n2}, ${n3}, ${adjN4}.`,
+                    options: [`${mean}`, `${mean + 2}`, `${n2}`, `${(n1 + adjN4) / 2}`],
+                    correctIndex: 0,
+                    explanation: `Mean = (Sum of observations) ÷ (Total observations) = (${n1} + ${n2} + ${n3} + ${adjN4}) ÷ 4 = ${n1 + n2 + n3 + adjN4} ÷ 4 = ${mean}.`
+                };
+            }
+
+            // General Number System / Exponents / Algebra fallback
+            const base = rand(2, 5);
+            const p1 = rand(2, 4);
+            const p2 = rand(2, 3);
+            return {
+                topicId: topic.id,
+                topicName: topic.name,
+                question: `Simplify using the laws of exponents: ${base}^${p1} × ${base}^${p2}`,
+                options: [
+                    `${base}^${p1 + p2}`,
+                    `${base}^${p1 * p2}`,
+                    `${base * 2}^${p1 + p2}`,
+                    `${base}^${Math.abs(p1 - p2)}`
+                ],
+                correctIndex: 0,
+                explanation: `According to the product rule a^m × a^n = a^(m+n), we add the exponents: ${base}^(${p1} + ${p2}) = ${base}^${p1 + p2}.`
+            };
+        }
+
+        // =========================================================================
+        // 5. EXERCISE RUNNER ENGINE & REAL-TIME PER-QUESTION TIMER
+        // =========================================================================
+        function initializeRunnerWithQuestions(questions) {
+            state.questions = questions;
+            state.currentIndex = 0;
+            state.userAnswers = new Array(questions.length).fill(null);
+            state.skippedFlags = new Array(questions.length).fill(false);
+            state.timeSpentSeconds = new Array(questions.length).fill(0);
+
+            // Configure Header Badges
+            const isHw = state.mode === 'HOMEWORK';
+            const badgeCircle = document.getElementById('runnerBadgeCircle');
+            badgeCircle.textContent = isHw ? 'HW' : 'CW';
+            badgeCircle.className = isHw
+                ? 'w-9 h-9 rounded-full border-2 border-amber-400 bg-amber-50/70 flex items-center justify-center font-extrabold text-xs text-slate-800 tracking-tight'
+                : 'w-9 h-9 rounded-full border-2 border-blue-500 bg-blue-50 flex items-center justify-center font-extrabold text-xs text-blue-800 tracking-tight';
+
+            document.getElementById('runnerModeTitle').textContent = state.mode;
+            document.getElementById('runnerGradePill').textContent = `Grade ${state.grade}`;
+            document.getElementById('totalActivityNum').textContent = questions.length;
+
+            // Show Runner View
+            document.getElementById('loadingView').classList.add('hidden');
+            document.getElementById('loadingView').classList.remove('flex');
+            document.getElementById('runnerView').classList.remove('hidden');
+            document.getElementById('runnerView').classList.add('flex');
+
+            startQuestionTimer();
+            renderCurrentQuestion();
+        }
+
+        function startQuestionTimer() {
+            clearInterval(state.timerInterval);
+            updateTimerDisplay();
+            state.timerInterval = setInterval(() => {
+                state.timeSpentSeconds[state.currentIndex] += 1;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const secs = state.timeSpentSeconds[state.currentIndex] || 0;
+            document.getElementById('questionTimerDisplay').textContent = formatDuration(secs);
+        }
+
+        function formatDuration(totalSeconds) {
+            if (totalSeconds < 60) return `${totalSeconds}s`;
+            const mins = Math.floor(totalSeconds / 60);
+            const remSecs = totalSeconds % 60;
+            return `${mins}m ${remSecs}s`;
+        }
+
+        function renderCurrentQuestion() {
+            const idx = state.currentIndex;
+            const q = state.questions[idx];
+            const total = state.questions.length;
+
+            // Update Banner
+            document.getElementById('currentTopicLabel').textContent = q.topicName;
+            document.getElementById('currentActivityNum').textContent = idx + 1;
+            updateTimerDisplay();
+
+            // Update Question Text
+            document.getElementById('questionPromptText').textContent = q.question;
+
+            // Render A, B, C, D Option Cards
+            const letters = ['A', 'B', 'C', 'D'];
+            const selectedOption = state.userAnswers[idx];
+            const optionsContainer = document.getElementById('optionsListContainer');
+
+            optionsContainer.innerHTML = q.options.map((optText, optIdx) => {
+                const isSelected = selectedOption === optIdx;
+                return `
+                    <button type="button" onclick="selectOption(${optIdx})"
+                        class="option-card w-full text-left p-4 rounded-xl border border-slate-200/90 bg-white flex items-center gap-4 cursor-pointer ${isSelected ? 'selected' : ''}">
+                        <span class="option-badge w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0 transition">
+                            ${letters[optIdx]}
+                        </span>
+                        <span class="font-bold text-sm sm:text-[15px] text-slate-900 leading-snug">
+                            ${optText}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            // Update Back / Next Buttons
+            const prevBtn = document.getElementById('prevQuestionBtn');
+            prevBtn.disabled = idx === 0;
+
+            const nextBtnLabel = document.getElementById('nextBtnLabel');
+            nextBtnLabel.textContent = (idx === total - 1) ? 'Submit assignment' : 'Next question';
+
+            renderQuestionMap();
+            lucide.createIcons();
+        }
+
+        function selectOption(optionIndex) {
+            state.userAnswers[state.currentIndex] = optionIndex;
+            state.skippedFlags[state.currentIndex] = false;
+            renderCurrentQuestion();
+        }
+
+        function goToPreviousQuestion() {
+            if (state.currentIndex > 0) {
+                state.currentIndex -= 1;
+                renderCurrentQuestion();
+            }
+        }
+
+        function goToNextQuestion() {
+            if (state.currentIndex < state.questions.length - 1) {
+                state.currentIndex += 1;
+                renderCurrentQuestion();
+            } else {
+                finishAssignment();
+            }
+        }
+
+        function skipCurrentQuestion() {
+            if (state.userAnswers[state.currentIndex] === null) {
+                state.skippedFlags[state.currentIndex] = true;
+            }
+            if (state.currentIndex < state.questions.length - 1) {
+                state.currentIndex += 1;
+                renderCurrentQuestion();
+            } else {
+                finishAssignment();
+            }
+        }
+
+        function jumpToQuestion(targetIndex) {
+            if (targetIndex >= 0 && targetIndex < state.questions.length) {
+                state.currentIndex = targetIndex;
+                renderCurrentQuestion();
+            }
+        }
+
+        function renderQuestionMap() {
+            const answeredCount = state.userAnswers.filter(ans => ans !== null).length;
+            document.getElementById('mapProgressRatio').textContent = `${answeredCount}/${state.questions.length}`;
+
+            const grid = document.getElementById('questionMapGrid');
+            grid.innerHTML = state.questions.map((_, idx) => {
+                const isCurrent = idx === state.currentIndex;
+                const isAnswered = state.userAnswers[idx] !== null;
+
+                let btnClasses = '';
+                let inlineStyle = '';
+                if (isCurrent && isAnswered) {
+                    btnClasses = 'border-2 border-slate-900 font-extrabold shadow-xs';
+                    inlineStyle = 'background-color: var(--map-answered-bg); color: var(--map-answered-text);';
+                } else if (isCurrent) {
+                    btnClasses = 'bg-white text-slate-900 border-2 font-extrabold shadow-2xs';
+                    inlineStyle = 'border-color: var(--map-current-border);';
+                } else if (isAnswered) {
+                    btnClasses = 'border font-extrabold';
+                    inlineStyle = 'background-color: var(--map-answered-bg); border-color: var(--map-answered-border); color: var(--map-answered-text);';
+                } else {
+                    btnClasses = 'bg-[#F1F5F9] text-slate-500 border border-slate-200/80 hover:bg-slate-200/70 font-bold';
+                }
+
+                return `
+                    <button type="button" onclick="jumpToQuestion(${idx})" style="${inlineStyle}"
+                        class="h-10 rounded-xl text-xs sm:text-sm transition flex items-center justify-center cursor-pointer ${btnClasses}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function confirmQuitSession() {
+            const answeredCount = state.userAnswers.filter(a => a !== null).length;
+            document.getElementById('quitAnsweredCount').textContent = answeredCount;
+            document.getElementById('quitModal').classList.remove('hidden');
+        }
+
+        function closeQuitModal() {
+            document.getElementById('quitModal').classList.add('hidden');
+        }
+
+        function exitToLobby() {
+            clearInterval(state.timerInterval);
+            closeQuitModal();
+            document.getElementById('runnerView').classList.add('hidden');
+            document.getElementById('runnerView').classList.remove('flex');
+            document.getElementById('setupView').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 6. POST-ASSIGNMENT DIAGNOSTIC ANALYTICS & REPORT GENERATOR
+        // =========================================================================
+        function finishAssignment() {
+            clearInterval(state.timerInterval);
+            closeQuitModal();
+
+            document.getElementById('runnerView').classList.add('hidden');
+            document.getElementById('runnerView').classList.remove('flex');
+            document.getElementById('reportView').classList.remove('hidden');
+            document.getElementById('reportView').classList.add('flex');
+
+            const total = state.questions.length;
+            let correct = 0;
+            let wrong = 0;
+            let skipped = 0;
+            let totalTime = 0;
+
+            const topicStatsMap = {};
+
+            state.questions.forEach((q, idx) => {
+                const userAns = state.userAnswers[idx];
+                const timeSec = state.timeSpentSeconds[idx] || 0;
+                totalTime += timeSec;
+
+                if (!topicStatsMap[q.topicId]) {
+                    topicStatsMap[q.topicId] = {
+                        topicId: q.topicId,
+                        topicName: q.topicName,
+                        total: 0,
+                        correct: 0,
+                        wrong: 0,
+                        skipped: 0,
+                        timeSpent: 0
+                    };
+                }
+
+                const tStat = topicStatsMap[q.topicId];
+                tStat.total += 1;
+                tStat.timeSpent += timeSec;
+
+                if (userAns === null) {
+                    skipped += 1;
+                    tStat.skipped += 1;
+                } else if (userAns === q.correctIndex) {
+                    correct += 1;
+                    tStat.correct += 1;
+                } else {
+                    wrong += 1;
+                    tStat.wrong += 1;
+                }
+            });
+
+            const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+            const avgTime = total > 0 ? Math.round(totalTime / total) : 0;
+
+            // Populate Top KPI Cards
+            document.getElementById('reportScoreFraction').textContent = `${correct}/${total}`;
+            document.getElementById('reportAccuracyBadge').textContent = `${accuracy}%`;
+            document.getElementById('reportModeGradeMeta').textContent = `Grade ${state.grade} • ${state.mode}`;
+            document.getElementById('reportCorrectCount').textContent = correct;
+            document.getElementById('reportWrongCount').textContent = wrong;
+            document.getElementById('reportSkippedCount').textContent = skipped;
+            document.getElementById('reportTotalTime').textContent = formatDuration(totalTime);
+            document.getElementById('reportAvgTime').textContent = `Avg ${formatDuration(avgTime)} / question`;
+
+            // Topic-Wise Breakdown & Improvement Areas
+            const topicStatsList = Object.values(topicStatsMap);
+            const improvementList = document.getElementById('improvementAreasList');
+            const weakTopics = [];
+
+            topicStatsList.forEach(t => {
+                const topicAcc = Math.round((t.correct / t.total) * 100);
+                const topicAvgSec = Math.round(t.timeSpent / t.total);
+                if (topicAcc < 70 || t.skipped > 0) {
+                    weakTopics.push({ ...t, topicAcc, topicAvgSec, reason: topicAcc < 70 ? 'Accuracy below 70%' : 'Skipped questions' });
+                } else if (topicAvgSec > Math.max(45, avgTime * 1.4)) {
+                    weakTopics.push({ ...t, topicAcc, topicAvgSec, reason: `Slow pacing (${topicAvgSec}s avg)` });
+                }
+            });
+
+            state.weakTopicIds = weakTopics.map(w => w.topicId);
+
+            if (weakTopics.length === 0) {
+                improvementList.innerHTML = `
+                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                        <div class="font-bold text-sm flex items-center gap-2 mb-1">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i>
+                            Excellent Mastery Across All Topics!
+                        </div>
+                        <p class="text-xs text-emerald-700 leading-relaxed">
+                            You scored ${accuracy}% with strong time management (${formatDuration(avgTime)} avg per activity). Try switching to <strong>Challenge (HOTS)</strong> difficulty next!
+                        </p>
+                    </div>
+                `;
+                document.getElementById('practiceWeakBox').classList.add('hidden');
+            } else {
+                improvementList.innerHTML = weakTopics.map(w => `
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="font-bold text-xs sm:text-sm text-slate-900">${w.topicName}</span>
+                            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">${w.topicAcc}% Acc</span>
+                        </div>
+                        <p class="text-xs text-slate-600">
+                            <strong>Focus Area:</strong> ${w.reason} • ${w.wrong} wrong, ${w.skipped} skipped (${formatDuration(w.topicAvgSec)} avg/question).
+                        </p>
+                    </div>
+                `).join('');
+                document.getElementById('practiceWeakBox').classList.remove('hidden');
+            }
+
+            // Render Topic Mastery Progress Bars
+            document.getElementById('topicBreakdownContainer').innerHTML = topicStatsList.map(t => {
+                const pct = Math.round((t.correct / t.total) * 100);
+                const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-400' : 'bg-rose-500';
+                return `
+                    <div>
+                        <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+                            <span class="font-bold text-slate-800">${t.topicName}</span>
+                            <div class="flex items-center gap-3 text-xs font-semibold text-slate-500">
+                                <span><i data-lucide="clock" class="w-3 h-3 inline mr-0.5"></i>${formatDuration(t.timeSpent)}</span>
+                                <span class="font-extrabold text-slate-900">${t.correct}/${t.total} (${pct}%)</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            filterReportItems('ALL');
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterReportItems(filterType) {
+            document.querySelectorAll('.report-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filterType) {
+                    btn.className = 'report-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs cursor-pointer';
+                } else {
+                    btn.className = 'report-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+                }
+            });
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('detailedReviewList');
+
+            const filteredItems = state.questions.map((q, idx) => ({
+                q,
+                idx,
+                userAns: state.userAnswers[idx],
+                timeSec: state.timeSpentSeconds[idx] || 0
+            })).filter(item => {
+                const isCorrect = item.userAns === item.q.correctIndex;
+                if (filterType === 'CORRECT') return isCorrect;
+                if (filterType === 'WRONG') return !isCorrect;
+                return true;
+            });
+
+            if (filteredItems.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No questions match this filter.</p>`;
+                return;
+            }
+
+            container.innerHTML = filteredItems.map(({ q, idx, userAns, timeSec }) => {
+                const isSkipped = userAns === null;
+                const isCorrect = !isSkipped && userAns === q.correctIndex;
+
+                const statusBadge = isCorrect
+                    ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold"><i data-lucide="check" class="w-3.5 h-3.5"></i> Correct</span>'
+                    : isSkipped
+                        ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold"><i data-lucide="skip-forward" class="w-3.5 h-3.5"></i> Skipped</span>'
+                        : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold"><i data-lucide="x" class="w-3.5 h-3.5"></i> Incorrect</span>';
+
+                return `
+                    <div class="p-5 rounded-2xl border ${isCorrect ? 'border-slate-200/90 bg-white' : 'border-rose-200/80 bg-rose-50/15'}">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Activity ${idx + 1}</span>
+                                <span class="text-xs font-semibold text-blue-600">${q.topicName}</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full flex items-center gap-1">
+                                    <i data-lucide="clock" class="w-3 h-3"></i> ${formatDuration(timeSec)}
+                                </span>
+                                ${statusBadge}
+                            </div>
+                        </div>
+
+                        <p class="font-bold text-sm sm:text-base text-slate-900 mb-3">${q.question}</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 text-xs sm:text-sm">
+                            <div class="p-3 rounded-xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/60 text-emerald-900' : 'border-rose-200 bg-rose-50/60 text-rose-900'}">
+                                <span class="font-bold block text-[11px] uppercase opacity-75 mb-0.5">Your Answer</span>
+                                <span class="font-bold">
+                                    ${isSkipped ? 'Not Answered (Skipped)' : `${letters[userAns]}. ${q.options[userAns]}`}
+                                </span>
+                            </div>
+                            <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/60 text-emerald-900">
+                                <span class="font-bold block text-[11px] uppercase opacity-75 mb-0.5">Correct Answer</span>
+                                <span class="font-bold">${letters[q.correctIndex]}. ${q.options[q.correctIndex]}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-700 leading-relaxed">
+                            <strong class="text-slate-900">Solution Step:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function practiceWeakTopics() {
+            if (state.weakTopicIds.length > 0) {
+                state.selectedTopicIds = new Set(state.weakTopicIds);
+            }
+            startActivitySession();
+        }
+
+        function retrySameTopics() {
+            startActivitySession();
+        }
+
+        function returnToLobby() {
+            document.getElementById('reportView').classList.add('hidden');
+            document.getElementById('reportView').classList.remove('flex');
+            document.getElementById('setupView').classList.remove('hidden');
+            renderTopicsGrid();
+            updateSelectedSummary();
+        }
+    </script>
+</body>
+</html>
