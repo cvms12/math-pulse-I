@@ -291,36 +291,42 @@
                     </div>
                     <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        Gemini AI Ready
+                        <span id="activeProviderBadgeText">Tier 1: Gemini Ready</span>
                     </span>
+                    <button type="button" onclick="openApiSettingsModal()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs shadow-2xs transition cursor-pointer"
+                        title="Configure AI APIs & Google Drive Database">
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-sky-600"></i>
+                        <span class="hidden sm:inline">AI APIs</span>
+                    </button>
                 </div>
             </div>
         </header>
 
-        <!-- Main Setup Content -->
-        <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 pb-28 flex-1">
-            <!-- Hero Configuration Card -->
-            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-8 mb-8">
+        <!-- Main Lobby Content -->
+        <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 flex-1">
+            <!-- Hero & Configuration Card -->
+            <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 mb-8">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
                     <div>
                         <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                            Mathematics Exercise Portal
+                            Mathematics Practice & Assessment Portal
                         </h1>
                         <p class="text-slate-500 text-sm sm:text-base mt-1">
-                            Select Homework (HW) or Classwork (CW), choose a grade and syllabus topics, and get instant per-question timing & diagnostic insights.
+                            Select Homework (HW) or Classwork (CW), pick your grade & curriculum topics, and track per-question speed and mastery.
                         </p>
                     </div>
 
-                    <!-- Mode Toggle: HOMEWORK vs CLASSWORK -->
+                    <!-- Mode Switcher: HW vs CW -->
                     <div class="inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200/70 self-start">
                         <button type="button" id="modeHwBtn" onclick="setMode('HOMEWORK')"
-                            class="px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-900 shadow-xs">
-                            <span class="w-6 h-6 rounded-full border border-amber-400 bg-amber-50 text-[10px] font-extrabold flex items-center justify-center">HW</span>
+                            class="px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-900 shadow-xs cursor-pointer">
+                            <span class="w-5 h-5 rounded-full border-2 border-sky-400 bg-sky-50 text-[10px] font-extrabold flex items-center justify-center text-slate-800">HW</span>
                             Homework
                         </button>
                         <button type="button" id="modeCwBtn" onclick="setMode('CLASSWORK')"
-                            class="px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:text-slate-900">
-                            <span class="w-6 h-6 rounded-full border border-blue-400 bg-blue-50 text-[10px] font-extrabold flex items-center justify-center text-blue-700">CW</span>
+                            class="px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:text-slate-900 cursor-pointer">
+                            <span class="w-5 h-5 rounded-full border-2 border-blue-500 bg-blue-50 text-[10px] font-extrabold flex items-center justify-center text-blue-700">CW</span>
                             Classwork
                         </button>
                     </div>
@@ -330,81 +336,185 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-6">
                     <!-- Grade Selector -->
                     <div class="md:col-span-6">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Select Grade Level</label>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            1. Select Grade Level
+                        </label>
                         <div class="grid grid-cols-5 gap-2" id="gradeTabs">
-                            <button type="button" onclick="selectGrade(6)" data-grade="6" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition">Grade 6</button>
-                            <button type="button" onclick="selectGrade(7)" data-grade="7" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition">Grade 7</button>
-                            <button type="button" onclick="selectGrade(8)" data-grade="8" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition">Grade 8</button>
-                            <button type="button" onclick="selectGrade(9)" data-grade="9" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition">Grade 9</button>
-                            <button type="button" onclick="selectGrade(10)" data-grade="10" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition">Grade 10</button>
+                            <button type="button" onclick="selectGrade(6)" data-grade="6" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition cursor-pointer">Grade 6</button>
+                            <button type="button" onclick="selectGrade(7)" data-grade="7" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition cursor-pointer">Grade 7</button>
+                            <button type="button" onclick="selectGrade(8)" data-grade="8" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition cursor-pointer">Grade 8</button>
+                            <button type="button" onclick="selectGrade(9)" data-grade="9" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition cursor-pointer">Grade 9</button>
+                            <button type="button" onclick="selectGrade(10)" data-grade="10" class="grade-tab py-2.5 px-3 rounded-xl text-sm font-bold border transition cursor-pointer">Grade 10</button>
                         </div>
                     </div>
 
-                    <!-- Question Count -->
+                    <!-- Activity Count -->
                     <div class="md:col-span-3">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Activities Count</label>
-                        <select id="questionCountSelect" class="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
-                            <option value="5">5 Questions (Quick Drill)</option>
-                            <option value="10">10 Questions (Standard)</option>
-                            <option value="15" selected>15 Questions (Full Set)</option>
-                            <option value="20">20 Questions (Mastery)</option>
+                        <label for="questionCountSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            2. Number of Activities
+                        </label>
+                        <select id="questionCountSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="5">5 Activities (Quick Drill)</option>
+                            <option value="10">10 Activities (Standard)</option>
+                            <option value="15" selected>15 Activities (Full Set)</option>
+                            <option value="20">20 Activities (Mastery)</option>
                         </select>
                     </div>
 
-                    <!-- Difficulty Level -->
+                    <!-- Difficulty -->
                     <div class="md:col-span-3">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Difficulty Level</label>
-                        <select id="difficultySelect" class="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <label for="difficultySelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            3. Difficulty Level
+                        </label>
+                        <select id="difficultySelect" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
                             <option value="Foundation">Foundation (Concept Check)</option>
-                            <option value="Mixed" selected>Standard (Exam Level)</option>
-                            <option value="Challenge">Challenge (HOTS & Olympiad)</option>
+                            <option value="Mixed" selected>Standard Mixed (CW/HW)</option>
+                            <option value="Challenge">Challenge (HOTS & Word Problems)</option>
                         </select>
                     </div>
                 </div>
             </div>
 
-            <!-- Syllabus Topics Section -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <div>
-                    <h2 class="font-display text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                        <span id="syllabusGradeTitle">Grade 7 Mathematics Curriculum</span>
-                        <span id="topicCounterBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700">12 Topics</span>
-                    </h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Select one or multiple topics to generate a customized worksheet.</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="relative">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="topicSearchInput" oninput="renderTopicsGrid()" placeholder="Filter topics..."
-                            class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 w-44 sm:w-56">
+            <!-- Syllabus Topic Picker -->
+            <div class="mb-24">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span id="syllabusGradeTitle">Grade 7 Mathematics Curriculum</span>
+                            <span id="topicCounterBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700">12 Topics</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Select one or multiple topics to generate a customized activity set.</p>
                     </div>
-                    <button type="button" onclick="selectAllTopicsForGrade()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
-                        Select All
-                    </button>
-                    <button type="button" onclick="clearSelectedTopics()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-500 transition">
-                        Clear
-                    </button>
-                </div>
-            </div>
 
-            <!-- Topics Cards Grid -->
-            <div id="topicsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                <!-- Populated dynamically by JS -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="topicSearchInput" oninput="renderTopicsGrid()" placeholder="Filter topics..."
+                                class="pl-9 pr-3 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 w-44 sm:w-56">
+                        </div>
+                        <button type="button" onclick="selectAllTopicsForGrade()" class="text-xs font-bold theme-accent-text px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+                            Select All
+                        </button>
+                        <button type="button" onclick="clearSelectedTopics()" class="text-xs font-bold text-slate-600 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Topics Grid -->
+                <div id="topicsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- Populated dynamically via JS -->
+                </div>
             </div>
         </main>
 
         <!-- Sticky Bottom Launch Bar -->
-        <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 py-3.5 px-4 sm:px-6 z-30">
-            <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3 overflow-hidden">
-                    <span class="px-2.5 py-1 rounded-lg theme-badge-soft border font-bold text-xs shrink-0" id="selectedCountBadge">1 Topic Selected</span>
-                    <p id="selectedTopicsSummary" class="text-sm font-medium text-slate-600 truncate">Perimeter, Area & Volume</p>
+        <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3 text-sm">
+                    <span id="selectedCountBadge" class="px-3 py-1 rounded-full theme-badge-soft border font-bold text-xs">
+                        1 Topic Selected
+                    </span>
+                    <span id="selectedTopicsSummary" class="text-slate-600 font-medium truncate max-w-xs sm:max-w-md text-xs sm:text-sm">
+                        Perimeter, Area & Volume
+                    </span>
                 </div>
-                <button type="button" onclick="startActivitySession()" id="startSessionBtn"
-                    class="btn-amber-gloss px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shrink-0 cursor-pointer">
-                    <span>Start Activity</span>
+
+                <button type="button" id="startActivityBtn" onclick="startActivitySession()"
+                    class="w-full sm:w-auto btn-amber-gloss px-7 py-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2.5 transition cursor-pointer">
+                    <span>Start Activity Set</span>
                     <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
                 </button>
+            </div>
+        </div>
+
+        <!-- API Waterfall & Drive Database Settings Modal -->
+        <div id="apiSettingsModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+                <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-extrabold text-slate-900">AI Waterfall & Drive DB Settings</h3>
+                            <p class="text-xs text-slate-500">1st: Gemini • 2nd: Open Free APIs (No Pollinations) • 3rd: Local Fallback</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeApiSettingsModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-4 py-5 text-xs">
+                    <!-- Tier 1: Gemini -->
+                    <div class="p-3.5 rounded-2xl border border-sky-200 bg-sky-50/50">
+                        <div class="flex items-center justify-between font-bold text-sky-900 mb-1.5">
+                            <span>1st Preference: Google Gemini API (Primary)</span>
+                            <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px]">Default Active</span>
+                        </div>
+                        <input type="password" id="cfgGeminiKey" placeholder="Optional custom Gemini API Key (leave blank in Canvas)"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+
+                    <!-- Tier 2: Open APIs (Groq, Cerebras, OpenRouter, GitHub Models) -->
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3">
+                        <div class="flex items-center justify-between font-bold text-slate-800">
+                            <span>2nd Preference: Open Free AI APIs (Auto-Failover)</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px]">No Pollinations</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">
+                            Add any free API keys below. If Gemini is unavailable or rate-limited, the portal automatically cascades through Groq → Cerebras → OpenRouter → GitHub Models before touching the local engine.
+                        </p>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Groq Free API Key (<span class="font-normal text-slate-500">console.groq.com • openai/gpt-oss-120b</span>)</label>
+                            <input type="password" id="cfgGroqKey" placeholder="gsk_..."
+                                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Cerebras Free API Key (<span class="font-normal text-slate-500">cloud.cerebras.ai • llama-3.3-70b</span>)</label>
+                            <input type="password" id="cfgCerebrasKey" placeholder="csk-..."
+                                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">OpenRouter Free Router Key (<span class="font-normal text-slate-500">openrouter.ai • openrouter/free</span>)</label>
+                            <input type="password" id="cfgOpenRouterKey" placeholder="sk-or-v1-..."
+                                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">GitHub Models Token (<span class="font-normal text-slate-500">models.inference.ai.azure.com • gpt-4o-mini</span>)</label>
+                            <input type="password" id="cfgGithubKey" placeholder="ghp_... or github_pat_..."
+                                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+                    </div>
+
+                    <!-- Optional Google Drive / Apps Script DB Endpoint -->
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white">
+                        <label class="block font-bold text-slate-800 mb-1">Optional: Google Drive / Apps Script Web App URL</label>
+                        <input type="url" id="cfgDriveWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <p class="text-[11px] text-slate-400 mt-1">If set, checks your pre-built Google Drive database first before calling live AI APIs.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer">
+                        <input type="checkbox" id="cfgSimulateGeminiOutage" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+                        <span>Test Failover (Skip Gemini)</span>
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeApiSettingsModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                            Cancel
+                        </button>
+                        <button type="button" onclick="saveApiSettings()" class="btn-amber-gloss px-5 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                            Save Waterfall Config
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -440,6 +550,9 @@
                     </span>
                     <span class="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600" id="runnerGradePill">
                         Grade 7
+                    </span>
+                    <span class="hidden md:inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full theme-badge-soft border" id="runnerEngineSourcePill">
+                        Source: Gemini AI
                     </span>
                 </div>
 
@@ -798,7 +911,17 @@
             skippedFlags: [],    // boolean
             timeSpentSeconds: [],// integer seconds per question
             timerInterval: null,
-            weakTopicIds: []
+            weakTopicIds: [],
+            activeSourceLabel: 'Gemini AI',
+            apiConfig: {
+                geminiKey: '',
+                groqKey: '',
+                cerebrasKey: '',
+                openRouterKey: '',
+                githubKey: '',
+                driveWebAppUrl: '',
+                simulateGeminiOutage: false
+            }
         };
 
         // =========================================================================
@@ -806,29 +929,83 @@
         // =========================================================================
         window.onload = () => {
             lucide.createIcons();
+            loadApiSettings();
             const savedTheme = localStorage.getItem('mathpulse_theme') || 'sky';
             setTheme(savedTheme);
             selectGrade(7);
         };
+
+        function loadApiSettings() {
+            try {
+                const raw = localStorage.getItem('mathpulse_api_config');
+                if (raw) {
+                    state.apiConfig = { ...state.apiConfig, ...JSON.parse(raw) };
+                }
+            } catch (e) {}
+            updateHeaderProviderStatus();
+        }
+
+        function updateHeaderProviderStatus() {
+            const badge = document.getElementById('activeProviderBadgeText');
+            if (!badge) return;
+            const openCount = [state.apiConfig.groqKey, state.apiConfig.cerebrasKey, state.apiConfig.openRouterKey, state.apiConfig.githubKey].filter(Boolean).length;
+            if (state.apiConfig.simulateGeminiOutage) {
+                badge.textContent = openCount > 0 ? `Testing Tier 2 (${openCount} Open APIs)` : 'Testing Tier 3 (Local)';
+            } else {
+                badge.textContent = openCount > 0 ? `Tier 1: Gemini + ${openCount} Open APIs` : 'Tier 1: Gemini Ready';
+            }
+        }
+
+        function openApiSettingsModal() {
+            document.getElementById('cfgGeminiKey').value = state.apiConfig.geminiKey || '';
+            document.getElementById('cfgGroqKey').value = state.apiConfig.groqKey || '';
+            document.getElementById('cfgCerebrasKey').value = state.apiConfig.cerebrasKey || '';
+            document.getElementById('cfgOpenRouterKey').value = state.apiConfig.openRouterKey || '';
+            document.getElementById('cfgGithubKey').value = state.apiConfig.githubKey || '';
+            document.getElementById('cfgDriveWebAppUrl').value = state.apiConfig.driveWebAppUrl || '';
+            document.getElementById('cfgSimulateGeminiOutage').checked = !!state.apiConfig.simulateGeminiOutage;
+            document.getElementById('apiSettingsModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeApiSettingsModal() {
+            document.getElementById('apiSettingsModal').classList.add('hidden');
+        }
+
+        function saveApiSettings() {
+            state.apiConfig = {
+                geminiKey: document.getElementById('cfgGeminiKey').value.trim(),
+                groqKey: document.getElementById('cfgGroqKey').value.trim(),
+                cerebrasKey: document.getElementById('cfgCerebrasKey').value.trim(),
+                openRouterKey: document.getElementById('cfgOpenRouterKey').value.trim(),
+                githubKey: document.getElementById('cfgGithubKey').value.trim(),
+                driveWebAppUrl: document.getElementById('cfgDriveWebAppUrl').value.trim(),
+                simulateGeminiOutage: document.getElementById('cfgSimulateGeminiOutage').checked
+            };
+            localStorage.setItem('mathpulse_api_config', JSON.stringify(state.apiConfig));
+            updateHeaderProviderStatus();
+            closeApiSettingsModal();
+            showToast('AI Waterfall & Database settings saved.');
+        }
 
         function setTheme(themeName) {
             state.theme = themeName;
             document.body.setAttribute('data-theme', themeName);
             localStorage.setItem('mathpulse_theme', themeName);
 
-            const ringColors = {
+            const ringMap = {
                 sky: 'ring-sky-600',
                 emerald: 'ring-emerald-600',
                 lavender: 'ring-violet-600',
-                amber: 'ring-amber-500',
+                amber: 'ring-amber-600',
                 midnight: 'ring-sky-400'
             };
 
             document.querySelectorAll('.theme-dot').forEach(dot => {
-                const t = dot.dataset.themeBtn;
-                dot.classList.remove('ring-2', 'ring-offset-1', 'ring-sky-600', 'ring-emerald-600', 'ring-violet-600', 'ring-amber-500', 'ring-sky-400', 'opacity-70');
-                if (t === themeName) {
-                    dot.classList.add('ring-2', 'ring-offset-1', ringColors[t]);
+                const btnTheme = dot.dataset.themeBtn;
+                dot.classList.remove('ring-2', 'ring-offset-1', 'ring-sky-600', 'ring-emerald-600', 'ring-violet-600', 'ring-amber-600', 'ring-sky-400', 'opacity-70');
+                if (btnTheme === themeName) {
+                    dot.classList.add('ring-2', 'ring-offset-1', ringMap[themeName] || 'ring-sky-600');
                 } else {
                     dot.classList.add('opacity-70');
                 }
@@ -985,7 +1162,10 @@
         }
 
         // =========================================================================
-        // 4. GEMINI API QUESTION GENERATOR + OFFLINE PROCEDURAL MATH ENGINE
+        // 4. 3-TIER AI WATERFALL GENERATOR + LAST-RESORT PROCEDURAL ENGINE
+        //    Tier 1: Google Gemini API (1st Preference)
+        //    Tier 2: Open Free APIs - Groq, Cerebras, OpenRouter, GitHub (No Pollinations)
+        //    Tier 3: Local Procedural Math Engine (3rd & Least Preference)
         // =========================================================================
         async function startActivitySession() {
             const selectedTopics = getSelectedTopicsObjects();
@@ -1002,34 +1182,82 @@
             document.getElementById('reportView').classList.add('hidden');
             document.getElementById('loadingView').classList.remove('hidden');
             document.getElementById('loadingView').classList.add('flex');
-            document.getElementById('loadingProgressBar').style.width = '45%';
+            document.getElementById('loadingProgressBar').style.width = '25%';
 
+            const loadingSub = document.getElementById('loadingSubtitle');
             let generatedQuestions = [];
-            try {
-                generatedQuestions = await fetchQuestionsFromGemini(
-                    state.grade,
-                    state.mode,
-                    selectedTopics,
-                    state.questionCount,
-                    state.difficulty
-                );
-            } catch (err) {
-                // Fallback gracefully to offline procedural math generator
-                generatedQuestions = buildProceduralMathQuestions(
-                    state.grade,
-                    selectedTopics,
-                    state.questionCount,
-                    state.difficulty
-                );
+            state.activeSourceLabel = 'Local Backup';
+
+            // Optional Step 0: Check Pre-built Google Drive / Apps Script DB if configured
+            if (state.apiConfig.driveWebAppUrl && selectedTopics.length === 1) {
+                try {
+                    loadingSub.textContent = 'Checking your Google Drive Question Database...';
+                    const dbQuestions = await fetchFromDriveDatabase(
+                        state.apiConfig.driveWebAppUrl,
+                        state.grade,
+                        selectedTopics[0],
+                        state.mode,
+                        state.questionCount
+                    );
+                    if (dbQuestions && dbQuestions.length > 0) {
+                        generatedQuestions = dbQuestions;
+                        state.activeSourceLabel = 'Drive DB (Verified)';
+                        document.getElementById('loadingProgressBar').style.width = '90%';
+                    }
+                } catch (e) {}
             }
 
+            // TIER 1 (1st Preference): Google Gemini API
+            if (generatedQuestions.length === 0 && !state.apiConfig.simulateGeminiOutage) {
+                try {
+                    loadingSub.textContent = 'Tier 1: Generating high-rigor questions via Google Gemini AI...';
+                    document.getElementById('loadingProgressBar').style.width = '45%';
+                    generatedQuestions = await fetchQuestionsFromGemini(
+                        state.grade,
+                        state.mode,
+                        selectedTopics,
+                        state.questionCount,
+                        state.difficulty
+                    );
+                    if (generatedQuestions && generatedQuestions.length > 0) {
+                        state.activeSourceLabel = 'Tier 1: Gemini AI';
+                    }
+                } catch (err) {
+                    generatedQuestions = [];
+                }
+            }
+
+            // TIER 2 (2nd Preference): Open Free AI APIs (Groq -> Cerebras -> OpenRouter -> GitHub Models) — No Pollinations
+            if (generatedQuestions.length === 0) {
+                try {
+                    loadingSub.textContent = 'Tier 2: Gemini unavailable — cascading through Open AI APIs (Groq / Cerebras / OpenRouter)...';
+                    document.getElementById('loadingProgressBar').style.width = '70%';
+                    const openResult = await fetchQuestionsFromOpenAPIs(
+                        state.grade,
+                        state.mode,
+                        selectedTopics,
+                        state.questionCount,
+                        state.difficulty
+                    );
+                    if (openResult && openResult.questions.length > 0) {
+                        generatedQuestions = openResult.questions;
+                        state.activeSourceLabel = `Tier 2: ${openResult.provider}`;
+                    }
+                } catch (err) {
+                    generatedQuestions = [];
+                }
+            }
+
+            // TIER 3 (3rd & Least Preference): Local Procedural Fallback Engine
             if (!generatedQuestions || generatedQuestions.length === 0) {
+                loadingSub.textContent = 'Tier 3: All external AI APIs offline — using local procedural engine...';
                 generatedQuestions = buildProceduralMathQuestions(
                     state.grade,
                     selectedTopics,
                     state.questionCount,
                     state.difficulty
                 );
+                state.activeSourceLabel = 'Tier 3: Local Engine';
             }
 
             document.getElementById('loadingProgressBar').style.width = '100%';
@@ -1039,22 +1267,57 @@
             }, 300);
         }
 
+        function normalizeGeneratedQuestions(rawArray, topics, count) {
+            return rawArray.slice(0, count).map((item, idx) => {
+                const matchedTopic = topics.find(t =>
+                    item.topicName && t.name.toLowerCase().includes(item.topicName.toLowerCase().slice(0, 8))
+                ) || topics[idx % topics.length];
+
+                const opts = Array.isArray(item.options) && item.options.length === 4
+                    ? item.options.map(String)
+                    : ['Option A', 'Option B', 'Option C', 'Option D'];
+
+                const rawIdx = typeof item.correctIndex === 'number' ? item.correctIndex : (typeof item.answer === 'number' ? item.answer : 0);
+                const cIdx = (rawIdx >= 0 && rawIdx <= 3) ? rawIdx : 0;
+
+                return {
+                    topicId: matchedTopic.id,
+                    topicName: matchedTopic.name,
+                    question: item.question || item.q || 'Solve the problem below.',
+                    options: opts,
+                    correctIndex: cIdx,
+                    explanation: item.explanation || 'Apply the standard mathematical theorem or formula for this topic.'
+                };
+            });
+        }
+
+        async function fetchFromDriveDatabase(webAppUrl, grade, topicObj, mode, count) {
+            const shortMode = mode === 'CLASSWORK' ? 'CW' : 'HW';
+            const url = `${webAppUrl}?grade=${encodeURIComponent(grade)}&topic=${encodeURIComponent(topicObj.name)}&mode=${encodeURIComponent(shortMode)}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('Drive DB fetch failed');
+            const data = await res.json();
+            if (!Array.isArray(data) || data.length === 0) throw new Error('Not found in Drive DB');
+            return normalizeGeneratedQuestions(data, [topicObj], count);
+        }
+
         async function fetchQuestionsFromGemini(grade, mode, topics, count, difficulty) {
-            const apiKey = ""; // Canvas runtime injects API key automatically
+            const apiKey = state.apiConfig.geminiKey || ""; // Blank uses Canvas runtime injection
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
             const topicNames = topics.map(t => `${t.name} (${t.desc})`).join('; ');
-            const prompt = `Generate exactly ${count} multiple-choice mathematics questions for Grade ${grade} (${mode} activity, difficulty: ${difficulty}).
+            const prompt = `Generate exactly ${count} rigorous, non-repetitive multiple-choice mathematics questions for Grade ${grade} (${mode} activity, difficulty: ${difficulty}).
 Distribute questions evenly across these selected topics: ${topicNames}.
 Requirements:
-- Each question must test conceptual understanding, problem-solving, or formula application appropriate for Grade ${grade}.
+- Create multi-step conceptual, word-problem, geometry application, or algebraic reasoning questions—never trivial single-digit arithmetic.
 - Use clear Unicode math symbols (×, ÷, ², ³, π, √, ∠, °, ½, ¼) instead of raw LaTeX backslashes.
-- Provide 4 distinct options (A, B, C, D) with only 1 strictly correct answer.
+- Provide 4 distinct, plausible options (A, B, C, D) with only 1 strictly correct answer.
 - Include a concise, clear step-by-step explanation for the correct answer.`;
 
             const payload = {
                 contents: [{ parts: [{ text: prompt }] }],
                 generationConfig: {
+                    temperature: 0.75,
                     responseMimeType: "application/json",
                     responseSchema: {
                         type: "ARRAY",
@@ -1076,7 +1339,6 @@ Requirements:
                 }
             };
 
-            // Exponential backoff retry wrapper (1s, 2s)
             const delays = [1000, 2000];
             for (let attempt = 0; attempt <= delays.length; attempt++) {
                 try {
@@ -1086,7 +1348,7 @@ Requirements:
                         body: JSON.stringify(payload)
                     });
 
-                    if (!response.ok) throw new Error('API non-200');
+                    if (!response.ok) throw new Error('Gemini API error');
                     const data = await response.json();
                     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
                     if (!rawText) throw new Error('Empty response');
@@ -1094,29 +1356,7 @@ Requirements:
                     const parsed = JSON.parse(rawText);
                     if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('Invalid JSON array');
 
-                    // Normalize and attach topicId for accurate analytics
-                    return parsed.slice(0, count).map((item, idx) => {
-                        const matchedTopic = topics.find(t =>
-                            item.topicName && t.name.toLowerCase().includes(item.topicName.toLowerCase().slice(0, 8))
-                        ) || topics[idx % topics.length];
-
-                        const opts = Array.isArray(item.options) && item.options.length === 4
-                            ? item.options
-                            : ['Option A', 'Option B', 'Option C', 'Option D'];
-
-                        const cIdx = (typeof item.correctIndex === 'number' && item.correctIndex >= 0 && item.correctIndex <= 3)
-                            ? item.correctIndex
-                            : 0;
-
-                        return {
-                            topicId: matchedTopic.id,
-                            topicName: matchedTopic.name,
-                            question: item.question,
-                            options: opts,
-                            correctIndex: cIdx,
-                            explanation: item.explanation || 'Apply the standard formula for this topic.'
-                        };
-                    });
+                    return normalizeGeneratedQuestions(parsed, topics, count);
                 } catch (e) {
                     if (attempt < delays.length) {
                         await new Promise(res => setTimeout(res, delays[attempt]));
@@ -1125,6 +1365,87 @@ Requirements:
                     }
                 }
             }
+        }
+
+        // TIER 2: Cascade across open OpenAI-compatible AI APIs (Excluding Pollinations)
+        async function fetchQuestionsFromOpenAPIs(grade, mode, topics, count, difficulty) {
+            const providers = [
+                {
+                    name: 'Groq (GPT-OSS-120B)',
+                    url: 'https://api.groq.com/openai/v1/chat/completions',
+                    key: state.apiConfig.groqKey,
+                    model: 'openai/gpt-oss-120b'
+                },
+                {
+                    name: 'Cerebras (Llama-3.3-70B)',
+                    url: 'https://api.cerebras.ai/v1/chat/completions',
+                    key: state.apiConfig.cerebrasKey,
+                    model: 'llama-3.3-70b'
+                },
+                {
+                    name: 'OpenRouter (Free Router)',
+                    url: 'https://openrouter.ai/api/v1/chat/completions',
+                    key: state.apiConfig.openRouterKey,
+                    model: 'openrouter/free',
+                    extraHeaders: { 'HTTP-Referer': window.location.origin, 'X-Title': 'MathPulse Portal' }
+                },
+                {
+                    name: 'GitHub Models (GPT-4o-mini)',
+                    url: 'https://models.inference.ai.azure.com/chat/completions',
+                    key: state.apiConfig.githubKey,
+                    model: 'gpt-4o-mini'
+                }
+            ];
+
+            const topicNames = topics.map(t => `${t.name} (${t.desc})`).join('; ');
+            const systemPrompt = 'You are an expert Grade 6-10 mathematics curriculum designer. Generate challenging, non-repetitive, exam-grade multiple-choice questions with step-by-step solutions. Output ONLY a valid JSON array.';
+            const userPrompt = `Generate ${count} multiple-choice math questions for Grade ${grade} (${mode}, difficulty: ${difficulty}) across: ${topicNames}.
+Use clean Unicode math symbols (×, ÷, ², ³, π, √, ∠, °, ½, ¼).
+Return ONLY a raw JSON array of objects with exact keys: "topicName", "question", "options" (array of 4 strings), "correctIndex" (0-3), "explanation".`;
+
+            for (const provider of providers) {
+                if (!provider.key) continue;
+                try {
+                    const response = await fetch(provider.url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${provider.key}`,
+                            ...(provider.extraHeaders || {})
+                        },
+                        body: JSON.stringify({
+                            model: provider.model,
+                            temperature: 0.75,
+                            messages: [
+                                { role: 'system', content: systemPrompt },
+                                { role: 'user', content: userPrompt }
+                            ]
+                        })
+                    });
+
+                    if (!response.ok) continue;
+                    const data = await response.json();
+                    let content = data?.choices?.[0]?.message?.content || '';
+                    // Strip markdown code fences or leading/trailing prose if present
+                    content = content.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
+                    const arrayStart = content.indexOf('[');
+                    const arrayEnd = content.lastIndexOf(']');
+                    if (arrayStart !== -1 && arrayEnd !== -1) {
+                        content = content.slice(arrayStart, arrayEnd + 1);
+                    }
+
+                    const parsed = JSON.parse(content);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return {
+                            provider: provider.name,
+                            questions: normalizeGeneratedQuestions(parsed, topics, count)
+                        };
+                    }
+                } catch (e) {
+                    // Continue silently to next open provider in waterfall
+                }
+            }
+            throw new Error('All Tier 2 open providers unavailable');
         }
 
         // Comprehensive Procedural Math Fallback Engine (Guarantees 100% uptime for Grades 6-10)
@@ -1385,6 +1706,7 @@ Requirements:
 
             document.getElementById('runnerModeTitle').textContent = state.mode;
             document.getElementById('runnerGradePill').textContent = `Grade ${state.grade}`;
+            document.getElementById('runnerEngineSourcePill').textContent = `Source: ${state.activeSourceLabel}`;
             document.getElementById('totalActivityNum').textContent = questions.length;
 
             // Show Runner View
