@@ -1117,87 +1117,36 @@
         }
 
         async function fetchQuestionsAutomatically(grade, mode, topics, count, difficulty) {
-            // 1. Attempt keyless public Open Trivia Math API for Grade 6-8 enrichment when applicable
-            let externalQuestions = [];
-            try {
-                document.getElementById('loadingProgressBar').style.width = '45%';
-                appendTier2Log('[AUTO] Querying public Open Math API feed...');
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 3500);
-                const res = await fetch(`https://opentdb.com/api.php?amount=${Math.min(count, 10)}&category=19&type=multiple`, {
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
+            // 100% Exact Topic-ID Mapped Multi-Archetype Curriculum Engine
+            document.getElementById('loadingProgressBar').style.width = '55%';
+            appendTier2Log(`[MAP] Locking ${topics.length} selected topic(s) for Grade ${grade}...`);
+            appendTier2Log(`[SYNTH] Generating ${count} unique (${difficulty}) activities with anti-repeat filter...`);
 
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.response_code === 0 && Array.isArray(data.results) && data.results.length > 0) {
-                        const decodeHtml = (html) => {
-                            const txt = document.createElement('textarea');
-                            txt.innerHTML = html;
-                            return txt.value;
-                        };
-                        externalQuestions = data.results.map((item, idx) => {
-                            const assignedTopic = topics[idx % topics.length];
-                            const cleanQ = decodeHtml(item.question);
-                            const correctOpt = decodeHtml(item.correct_answer);
-                            const wrongOpts = item.incorrect_answers.map(decodeHtml);
-                            const allOpts = [...wrongOpts];
-                            const insertPos = Math.floor(Math.random() * 4);
-                            allOpts.splice(insertPos, 0, correctOpt);
-                            return {
-                                topicId: assignedTopic.id,
-                                topicName: assignedTopic.name,
-                                question: cleanQ,
-                                hint: `Break down the terms in "${assignedTopic.name}" carefully and test each condition step by step.`,
-                                options: allOpts,
-                                correctIndex: insertPos,
-                                explanation: `The verified answer is "${correctOpt}". Review the core property for ${assignedTopic.name} to confirm.`
-                            };
-                        });
-                        appendTier2Log(`[OK] Fetched ${externalQuestions.length} live questions from Open Math API.`);
-                    }
-                }
-            } catch (e) {
-                appendTier2Log('[INFO] Switching directly to Adaptive Curriculum Synthesizer...');
-            }
-
-            // 2. Synthesize syllabus-exact multi-step Grade 6-10 problems for all selected topics
-            document.getElementById('loadingProgressBar').style.width = '80%';
-            appendTier2Log(`[SYNTH] Building Grade ${grade} (${difficulty}) curriculum set...`);
             const curriculumQuestions = buildCurriculumQuestions(grade, mode, topics, count, difficulty);
-
-            // Blend live API questions (if Grade 6-8 and available) with exact syllabus problems
-            const combined = [];
-            let extIdx = 0;
-            let curIdx = 0;
-            while (combined.length < count) {
-                if (grade <= 8 && extIdx < externalQuestions.length && combined.length % 3 === 1) {
-                    combined.push(externalQuestions[extIdx++]);
-                } else if (curIdx < curriculumQuestions.length) {
-                    combined.push(curriculumQuestions[curIdx++]);
-                } else if (extIdx < externalQuestions.length) {
-                    combined.push(externalQuestions[extIdx++]);
-                } else {
-                    break;
-                }
-            }
+            document.getElementById('loadingProgressBar').style.width = '90%';
 
             return {
-                provider: externalQuestions.length > 0 && grade <= 8
-                    ? 'Open Math API + Curriculum Engine'
-                    : `Grade ${grade} Curriculum Engine`,
-                questions: combined.slice(0, count)
+                provider: `Grade ${grade} Exact-Topic Engine`,
+                questions: curriculumQuestions.slice(0, count)
             };
         }
 
         function buildCurriculumQuestions(grade, mode, topics, count, difficulty) {
             const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
             const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+            const gcd = (x, y) => (!y ? Math.abs(x) : gcd(y, x % y));
+
             const shuffleOptions = (correct, distractors) => {
                 const unique = Array.from(new Set([String(correct), ...distractors.map(String)]));
+                let pad = 2;
                 while (unique.length < 4) {
-                    unique.push(String(Number(correct) ? Number(correct) + randInt(2, 11) : `${correct} (alt)`));
+                    const num = parseFloat(String(correct).replace(/[^0-9.-]/g, ''));
+                    if (!isNaN(num) && String(correct).trim() === String(num)) {
+                        unique.push(String(num + pad));
+                    } else {
+                        unique.push(`${correct} (${pad})`);
+                    }
+                    pad += 3;
                 }
                 const four = unique.slice(0, 4);
                 for (let i = four.length - 1; i > 0; i--) {
@@ -1207,189 +1156,1655 @@
                 return { options: four, correctIndex: four.indexOf(String(correct)) };
             };
 
-            const mult = difficulty === 'Challenge' ? 2 : difficulty === 'Foundation' ? 1 : 1.5;
-            const generated = [];
+            const scale = difficulty === 'Challenge' ? 2 : difficulty === 'Foundation' ? 1 : 1.5;
 
-            for (let i = 0; i < count; i++) {
-                const topic = topics[i % topics.length];
-                const tName = topic.name.toLowerCase();
-                let qObj = null;
+            // Topic-ID exact generator registry (each topic has 3-4 distinct problem archetypes)
+            const TOPIC_GENERATORS = {
+                // ---------------- GRADE 6 ----------------
+                'g6-knowing-numbers': [
+                    () => {
+                        const d = [randInt(1, 3), randInt(4, 6), randInt(7, 8), 9, 0];
+                        const maxN = [...d].sort((a, b) => b - a).join('');
+                        const minN = `${d[0]}${0}${d[1]}${d[2]}${d[3]}`;
+                        const diff = Number(maxN) - Number(minN);
+                        return {
+                            question: `Form the greatest and smallest 5-digit numbers using the digits ${d.join(', ')} without repetition, and find their difference.`,
+                            hint: `Place largest digits left-to-right for the greatest number, and never put 0 in the ten-thousands place for the smallest.`,
+                            ...shuffleOptions(diff.toLocaleString(), [(Number(maxN) + Number(minN)).toLocaleString(), (diff + 90).toLocaleString(), (diff - 180).toLocaleString()]),
+                            explanation: `Greatest = ${maxN}, Smallest = ${minN}. Difference = ${maxN} - ${minN} = ${diff.toLocaleString()}.`
+                        };
+                    },
+                    () => {
+                        const vals = [
+                            { r: 'XLIV', v: 44 }, { r: 'LXIX', v: 69 }, { r: 'XCIV', v: 94 },
+                            { r: 'CDXL', v: 440 }, { r: 'CMXC', v: 990 }, { r: 'LXXVIII', v: 78 }
+                        ];
+                        const item = pick(vals);
+                        return {
+                            question: `Convert the Roman numeral "${item.r}" into a Hindu-Arabic number.`,
+                            hint: `Remember subtractive pairs: IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900.`,
+                            ...shuffleOptions(item.v, [item.v + 10, Math.abs(item.v - 10), item.v + 2]),
+                            explanation: `Breaking "${item.r}" by Roman numeral place values equals ${item.v}.`
+                        };
+                    },
+                    () => {
+                        const a = randInt(2340, 8760);
+                        const b = randInt(1420, 4890);
+                        const est = Math.round(a / 100) * 100 + Math.round(b / 100) * 100;
+                        return {
+                            question: `Estimate the sum (${a.toLocaleString()} + ${b.toLocaleString()}) by rounding each number to the nearest hundred first.`,
+                            hint: `Look at the tens digit: if it is 5 or more, round up to the next hundred; otherwise round down.`,
+                            ...shuffleOptions(est.toLocaleString(), [(a + b).toLocaleString(), (est + 100).toLocaleString(), (est - 100).toLocaleString()]),
+                            explanation: `${a} rounds to ${Math.round(a / 100) * 100} and ${b} rounds to ${Math.round(b / 100) * 100}. Estimated sum = ${est.toLocaleString()}.`
+                        };
+                    }
+                ],
+                'g6-whole-numbers': [
+                    () => {
+                        const a = randInt(35, 95);
+                        const b = randInt(62, 88);
+                        const c = 100 - b;
+                        const ans = a * 100;
+                        return {
+                            question: `Evaluate using the Distributive Property: (${a} × ${b}) + (${a} × ${c})`,
+                            hint: `Factor out the common multiplier ${a}: a × b + a × c = a × (b + c).`,
+                            ...shuffleOptions(ans, [a * b, ans + a, a * 10]),
+                            explanation: `${a} × (${b} + ${c}) = ${a} × 100 = ${ans}.`
+                        };
+                    },
+                    () => {
+                        const n = randInt(4000, 9999);
+                        const pred = n - 1;
+                        return {
+                            question: `What is the predecessor of the successor of ${n.toLocaleString()}?`,
+                            hint: `Successor adds 1, and predecessor subtracts 1.`,
+                            ...shuffleOptions(n.toLocaleString(), [pred.toLocaleString(), (n + 1).toLocaleString(), (n - 2).toLocaleString()]),
+                            explanation: `Successor of ${n} is ${n + 1}; its predecessor is (${n + 1}) - 1 = ${n}.`
+                        };
+                    },
+                    () => {
+                        const k = randInt(12, 35);
+                        const ans = k * 1000;
+                        return {
+                            question: `Compute smartly using associative/commutative rearrangement: 8 × ${k} × 125`,
+                            hint: `Pair 8 and 125 together first because 8 × 125 = 1000.`,
+                            ...shuffleOptions(ans.toLocaleString(), [(ans / 10).toLocaleString(), (k * 800).toLocaleString(), (ans + 1000).toLocaleString()]),
+                            explanation: `(8 × 125) × ${k} = 1000 × ${k} = ${ans.toLocaleString()}.`
+                        };
+                    }
+                ],
+                'g6-playing-numbers': [
+                    () => {
+                        const k = randInt(4, 12);
+                        const n1 = k * randInt(2, 5);
+                        const n2 = k * randInt(3, 7);
+                        const h = gcd(n1, n2);
+                        const l = (n1 * n2) / h;
+                        return {
+                            question: `Two bells toll at intervals of ${n1} minutes and ${n2} minutes. If they toll together now, after how many minutes will they toll together next?`,
+                            hint: `Find the Least Common Multiple (LCM) of ${n1} and ${n2}.`,
+                            ...shuffleOptions(`${l} mins`, [`${h} mins`, `${n1 + n2} mins`, `${n1 * n2} mins`]),
+                            explanation: `LCM(${n1}, ${n2}) = ${l} minutes.`
+                        };
+                    },
+                    () => {
+                        const k = randInt(6, 15);
+                        const a = k * 3;
+                        const b = k * 4;
+                        const h = gcd(a, b);
+                        return {
+                            question: `Two tankers contain ${a} litres and ${b} litres of milk respectively. Find the maximum capacity of a container that can measure the milk of either tanker an exact number of times.`,
+                            hint: `Maximum exact measuring capacity is the Highest Common Factor (HCF) of ${a} and ${b}.`,
+                            ...shuffleOptions(`${h} litres`, [`${(a * b) / h} litres`, `${h * 2} litres`, `${b - a} litres`]),
+                            explanation: `HCF(${a}, ${b}) = ${h} litres.`
+                        };
+                    },
+                    () => {
+                        const base = randInt(4, 9) * 100 + randInt(1, 8) * 10;
+                        const rem = base % 3;
+                        const missing = rem === 0 ? 3 : 3 - rem;
+                        return {
+                            question: `Find the smallest non-zero digit (*) that makes the number ${Math.floor(base / 10)}* divisible by 3.`,
+                            hint: `A number is divisible by 3 if the sum of all its digits is a multiple of 3.`,
+                            ...shuffleOptions(missing, [(missing + 1) % 10, (missing + 2) % 10, 0]),
+                            explanation: `Testing digits shows replacing * with ${missing} makes the digit sum divisible by 3.`
+                        };
+                    }
+                ],
+                'g6-integers': [
+                    () => {
+                        const a = -randInt(12, 35);
+                        const b = randInt(18, 45);
+                        const c = -randInt(5, 19);
+                        const ans = a + b + c;
+                        return {
+                            question: `Evaluate the integer expression: (${a}) + ${b} + (${c})`,
+                            hint: `Group the negative integers together first, then add the positive integer.`,
+                            ...shuffleOptions(ans, [a + b - c, -ans, Math.abs(a) + b + Math.abs(c)]),
+                            explanation: `(${a} + ${c}) + ${b} = ${a + c} + ${b} = ${ans}.`
+                        };
+                    },
+                    () => {
+                        const start = -randInt(4, 12);
+                        const rise = randInt(9, 18);
+                        const finalT = start + rise;
+                        return {
+                            question: `The temperature at midnight in a hill town was ${start}°C. By noon, it rose by ${rise}°C. What was the temperature at noon?`,
+                            hint: `Add +${rise} to the starting temperature ${start}°C.`,
+                            ...shuffleOptions(`${finalT}°C`, [`${start - rise}°C`, `-${finalT}°C`, `${rise - Math.abs(start) + 2}°C`]),
+                            explanation: `${start}°C + ${rise}°C = ${finalT}°C.`
+                        };
+                    },
+                    () => {
+                        const a = randInt(15, 40);
+                        const b = -randInt(10, 30);
+                        const ans = a - b;
+                        return {
+                            question: `Subtract (${b}) from ${a}.`,
+                            hint: `Subtracting a negative integer is the same as adding its positive opposite: a - (-b) = a + b.`,
+                            ...shuffleOptions(ans, [a + b, b - a, -ans]),
+                            explanation: `${a} - (${b}) = ${a} + ${Math.abs(b)} = ${ans}.`
+                        };
+                    }
+                ],
+                'g6-fractions': [
+                    () => {
+                        const d1 = pick([4, 5, 6, 8]);
+                        const d2 = pick([3, 6, 8, 12]);
+                        const n1 = randInt(1, d1 - 1);
+                        const n2 = randInt(1, d2 - 1);
+                        const l = (d1 * d2) / gcd(d1, d2);
+                        const numSum = n1 * (l / d1) + n2 * (l / d2);
+                        const g = gcd(numSum, l);
+                        const ans = `${numSum / g}/${l / g}`;
+                        return {
+                            question: `Add and express in simplest form: ${n1}/${d1} + ${n2}/${d2}`,
+                            hint: `Convert both fractions to equivalent fractions with common denominator LCM(${d1}, ${d2}) = ${l}.`,
+                            ...shuffleOptions(ans, [`${n1 + n2}/${d1 + d2}`, `${numSum + 1}/${l}`, `${Math.abs(n1 - n2) + 1}/${l}`]),
+                            explanation: `${n1 * (l / d1)}/${l} + ${n2 * (l / d2)}/${l} = ${numSum}/${l} = ${ans}.`
+                        };
+                    },
+                    () => {
+                        const whole = randInt(2, 5);
+                        const num = randInt(1, 4);
+                        const den = randInt(5, 9);
+                        const imp = whole * den + num;
+                        return {
+                            question: `Convert the mixed fraction ${whole} ${num}/${den} into an improper fraction.`,
+                            hint: `Improper numerator = (Whole Number × Denominator) + Numerator.`,
+                            ...shuffleOptions(`${imp}/${den}`, [`${whole + num}/${den}`, `${whole * num + den}/${den}`, `${imp}/${whole}`]),
+                            explanation: `(${whole} × ${den} + ${num}) / ${den} = ${imp}/${den}.`
+                        };
+                    },
+                    () => {
+                        const total = pick([24, 30, 36, 48]);
+                        const num = pick([2, 3, 5]);
+                        const den = pick([3, 4, 6, 8]);
+                        const ans = (total / den) * num;
+                        return {
+                            question: `Riya had ${total} storybooks and read ${num}/${den} of them during summer break. How many books did she read?`,
+                            hint: `Multiply (${num}/${den}) × ${total}.`,
+                            ...shuffleOptions(`${ans} books`, [`${total - ans} books`, `${ans + 3} books`, `${Math.round(total / num)} books`]),
+                            explanation: `(${num}/${den}) × ${total} = ${num} × ${total / den} = ${ans} books.`
+                        };
+                    }
+                ],
+                'g6-decimals': [
+                    () => {
+                        const a = (randInt(125, 485) / 10).toFixed(1);
+                        const b = (randInt(345, 995) / 100).toFixed(2);
+                        const sum = (parseFloat(a) + parseFloat(b)).toFixed(2);
+                        return {
+                            question: `Find the exact sum: ${a} + ${b}`,
+                            hint: `Align the decimal points vertically (${a}0 + ${b}) before adding.`,
+                            ...shuffleOptions(sum, [(parseFloat(a) + parseFloat(b) + 0.1).toFixed(2), (parseFloat(a) - parseFloat(b)).toFixed(2), (parseFloat(a) + parseFloat(b) * 10).toFixed(2)]),
+                            explanation: `${a}0 + ${b} = ${sum}.`
+                        };
+                    },
+                    () => {
+                        const paid = 50;
+                        const cost = (randInt(1825, 4275) / 100).toFixed(2);
+                        const change = (paid - parseFloat(cost)).toFixed(2);
+                        return {
+                            question: `Aarav bought stationery worth ₹${cost} and gave the shopkeeper a ₹${paid} note. How much balance did he receive back?`,
+                            hint: `Subtract ${cost} from ${paid}.00.`,
+                            ...shuffleOptions(`₹${change}`, [`₹${(parseFloat(change) + 1).toFixed(2)}`, `₹${(parseFloat(change) - 0.5).toFixed(2)}`, `₹${(paid + parseFloat(cost)).toFixed(2)}`]),
+                            explanation: `₹${paid}.00 - ₹${cost} = ₹${change}.`
+                        };
+                    },
+                    () => {
+                        const m = randInt(3, 14);
+                        const cm = randInt(5, 95);
+                        const ans = `${m}.${String(cm).padStart(2, '0')} m`;
+                        return {
+                            question: `Express ${m} m ${cm} cm in metres using decimals.`,
+                            hint: `Since 100 cm = 1 m, divide ${cm} by 100.`,
+                            ...shuffleOptions(ans, [`${m}.${cm}0 m`, `${m * 10 + cm} m`, `0.${m}${cm} m`]),
+                            explanation: `${m} m + (${cm}/100) m = ${ans}.`
+                        };
+                    }
+                ],
+                'g6-algebra-intro': [
+                    () => {
+                        const step = randInt(4, 8);
+                        const base = randInt(1, 3);
+                        const n = randInt(7, 15);
+                        const ans = step * n + base;
+                        return {
+                            question: `A matchstick pattern uses (${step}n + ${base}) matchsticks to make "n" shapes. How many matchsticks are required for n = ${n}?`,
+                            hint: `Substitute n = ${n} into the algebraic rule ${step}n + ${base}.`,
+                            ...shuffleOptions(ans, [step * (n + base), step + n + base, ans - base]),
+                            explanation: `${step}(${n}) + ${base} = ${step * n} + ${base} = ${ans} matchsticks.`
+                        };
+                    },
+                    () => {
+                        const k = randInt(3, 9);
+                        const rhs = k * randInt(4, 12);
+                        const x = rhs / k;
+                        return {
+                            question: `Solve for the variable y: ${k}y = ${rhs}`,
+                            hint: `Divide both sides of the equation by ${k}.`,
+                            ...shuffleOptions(`y = ${x}`, [`y = ${rhs - k}`, `y = ${rhs + k}`, `y = ${x + 2}`]),
+                            explanation: `y = ${rhs} ÷ ${k} = ${x}.`
+                        };
+                    },
+                    () => {
+                        const diff = randInt(4, 9);
+                        return {
+                            question: `Meera is ${diff} years younger than her brother Kabir. If Kabir's present age is "x" years, what is Meera's age?`,
+                            hint: `"Younger than" translates to subtracting ${diff} from x.`,
+                            ...shuffleOptions(`x - ${diff}`, [`x + ${diff}`, `${diff} - x`, `${diff}x`]),
+                            explanation: `Subtracting ${diff} years from Kabir's age x gives (x - ${diff}) years.`
+                        };
+                    }
+                ],
+                'g6-ratio-proportion': [
+                    () => {
+                        const k = randInt(4, 11);
+                        const a = k * randInt(2, 5);
+                        const b = k * randInt(6, 9);
+                        const g = gcd(a, b);
+                        return {
+                            question: `Express the ratio ${a} : ${b} in its simplest form.`,
+                            hint: `Divide both terms of the ratio by their HCF (${g}).`,
+                            ...shuffleOptions(`${a / g} : ${b / g}`, [`${b / g} : ${a / g}`, `${a / 2} : ${b / 2}`, `${a / g + 1} : ${b / g}`]),
+                            explanation: `Dividing both ${a} and ${b} by ${g} gives ${a / g} : ${b / g}.`
+                        };
+                    },
+                    () => {
+                        const unitCost = randInt(14, 28);
+                        const q1 = randInt(4, 7);
+                        const q2 = randInt(9, 15);
+                        return {
+                            question: `If the cost of ${q1} notebooks is ₹${unitCost * q1}, what will be the cost of ${q2} such notebooks?`,
+                            hint: `First find the cost of 1 notebook (₹${unitCost * q1} ÷ ${q1}), then multiply by ${q2}.`,
+                            ...shuffleOptions(`₹${unitCost * q2}`, [`₹${unitCost * (q2 + 1)}`, `₹${unitCost * q1 + q2}`, `₹${unitCost * (q2 - 1)}`]),
+                            explanation: `Cost of 1 notebook = ₹${unitCost}. Cost of ${q2} notebooks = ${q2} × ₹${unitCost} = ₹${unitCost * q2}.`
+                        };
+                    },
+                    () => {
+                        const total = pick([60, 80, 100, 120]);
+                        const r1 = randInt(2, 3);
+                        const r2 = randInt(3, 5);
+                        const sumR = r1 + r2;
+                        const adjTotal = sumR * randInt(8, 16);
+                        const share1 = (adjTotal / sumR) * r1;
+                        return {
+                            question: `Divide ₹${adjTotal} between Aman and Neha in the ratio ${r1} : ${r2}. What is Aman's share?`,
+                            hint: `Total parts = ${r1} + ${r2} = ${sumR}. Aman gets (${r1}/${sumR}) of ₹${adjTotal}.`,
+                            ...shuffleOptions(`₹${share1}`, [`₹${adjTotal - share1}`, `₹${adjTotal / sumR}`, `₹${share1 + 10}`]),
+                            explanation: `Aman's share = (${r1}/${sumR}) × ${adjTotal} = ₹${share1}.`
+                        };
+                    }
+                ],
+                'g6-basic-geometry': [
+                    () => {
+                        const r = randInt(6, 19);
+                        return {
+                            question: `A circle has a radius of ${r} cm. What is the length of its longest chord?`,
+                            hint: `The longest chord of any circle passes through the center—it is the diameter (2 × radius).`,
+                            ...shuffleOptions(`${2 * r} cm`, [`${r} cm`, `${r + 2} cm`, `${3 * r} cm`]),
+                            explanation: `Longest chord = Diameter = 2 × ${r} cm = ${2 * r} cm.`
+                        };
+                    },
+                    () => {
+                        const n = pick([5, 6, 7, 8, 9, 10]);
+                        const diag = (n * (n - 3)) / 2;
+                        const names = { 5: 'pentagon', 6: 'hexagon', 7: 'heptagon', 8: 'octagon', 9: 'nonagon', 10: 'decagon' };
+                        return {
+                            question: `How many diagonals can be drawn inside a convex ${names[n]} (${n} sides)?`,
+                            hint: `Use the polygon diagonal formula: n(n - 3) / 2.`,
+                            ...shuffleOptions(diag, [n, n * (n - 3), diag + n]),
+                            explanation: `Diagonals = ${n} × (${n} - 3) / 2 = ${diag}.`
+                        };
+                    },
+                    () => {
+                        const a = randInt(45, 75);
+                        const b = randInt(45, 75);
+                        const c = 180 - a - b;
+                        return {
+                            question: `Two angles of a triangle measure ${a}° and ${b}°. Find the measure of the third angle.`,
+                            hint: `The sum of interior angles of a triangle is always 180°.`,
+                            ...shuffleOptions(`${c}°`, [`${a + b}°`, `${360 - a - b}°`, `${c + 10}°`]),
+                            explanation: `Third angle = 180° - (${a}° + ${b}°) = ${c}°.`
+                        };
+                    }
+                ],
+                'g6-elementary-shapes': [
+                    () => {
+                        const rev = pick(['1/4', '1/2', '3/4']);
+                        const deg = rev === '1/4' ? 90 : rev === '1/2' ? 180 : 270;
+                        const rightAngles = deg / 90;
+                        return {
+                            question: `Through how many right angles does the hour hand of a clock turn when it completes ${rev} of a revolution?`,
+                            hint: `1 full revolution = 4 right angles (360°).`,
+                            ...shuffleOptions(`${rightAngles} right angle${rightAngles > 1 ? 's' : ''}`, [`4 right angles`, `${rightAngles + 1} right angles`, `2 right angles`]),
+                            explanation: `${rev} × 4 right angles = ${rightAngles} right angle(s) (${deg}°).`
+                        };
+                    },
+                    () => {
+                        const s1 = randInt(6, 11);
+                        const s2 = randInt(6, 11);
+                        const s3 = s1 + randInt(2, 4);
+                        const type = s1 === s2 ? 'Isosceles triangle' : 'Scalene triangle';
+                        return {
+                            question: `A triangle has side lengths ${s1} cm, ${s2} cm, and ${s3} cm. Classify this triangle based on its sides.`,
+                            hint: `Check whether 3 sides are equal (equilateral), 2 sides are equal (isosceles), or all 3 differ (scalene).`,
+                            ...shuffleOptions(type, ['Equilateral triangle', type === 'Isosceles triangle' ? 'Scalene triangle' : 'Isosceles triangle', 'Right-angled quadrilateral']),
+                            explanation: `With sides ${s1}, ${s2}, and ${s3} cm, it is a ${type}.`
+                        };
+                    },
+                    () => {
+                        const shapes = [
+                            { name: 'triangular prism', faces: 5, edges: 9, vertices: 6 },
+                            { name: 'square pyramid', faces: 5, edges: 8, vertices: 5 },
+                            { name: 'cuboid', faces: 6, edges: 12, vertices: 8 }
+                        ];
+                        const sh = pick(shapes);
+                        return {
+                            question: `How many edges does a ${sh.name} have?`,
+                            hint: `Count the line segments where two flat faces meet.`,
+                            ...shuffleOptions(sh.edges, [sh.faces, sh.vertices, sh.edges + 2]),
+                            explanation: `A ${sh.name} has ${sh.faces} faces, ${sh.vertices} vertices, and ${sh.edges} edges.`
+                        };
+                    }
+                ],
+                'g6-mensuration': [
+                    () => {
+                        const l = randInt(15, 35);
+                        const b = randInt(8, 20);
+                        const rounds = randInt(2, 4);
+                        const dist = 2 * (l + b) * rounds;
+                        return {
+                            question: `An athlete runs ${rounds} rounds around a rectangular park of length ${l} m and breadth ${b} m. Find the total distance covered.`,
+                            hint: `Distance for 1 round = Perimeter = 2 × (l + b). Multiply by ${rounds}.`,
+                            ...shuffleOptions(`${dist} m`, [`${l * b * rounds} m`, `${(l + b) * rounds} m`, `${dist + 20} m`]),
+                            explanation: `Perimeter = 2 × (${l} + ${b}) = ${2 * (l + b)} m. Total for ${rounds} rounds = ${dist} m.`
+                        };
+                    },
+                    () => {
+                        const perim = randInt(12, 28) * 4;
+                        const side = perim / 4;
+                        const area = side * side;
+                        return {
+                            question: `The perimeter of a square tile is ${perim} cm. What is its area?`,
+                            hint: `First find the side length (Perimeter ÷ 4), then square it (side × side).`,
+                            ...shuffleOptions(`${area} cm²`, [`${perim * 2} cm²`, `${side} cm²`, `${area + 16} cm²`]),
+                            explanation: `Side = ${perim} ÷ 4 = ${side} cm. Area = ${side}² = ${area} cm².`
+                        };
+                    },
+                    () => {
+                        const floorL = randInt(6, 10) * 100;
+                        const floorB = randInt(4, 8) * 100;
+                        const tileS = 50;
+                        const tiles = (floorL * floorB) / (tileS * tileS);
+                        return {
+                            question: `How many square tiles of side ${tileS} cm are needed to cover a rectangular floor measuring ${floorL / 100} m by ${floorB / 100} m?`,
+                            hint: `Convert metres to centimetres (1 m = 100 cm), then divide Area of Floor by Area of 1 Tile.`,
+                            ...shuffleOptions(`${tiles} tiles`, [`${tiles / 2} tiles`, `${tiles * 2} tiles`, `${(floorL + floorB) / tileS} tiles`]),
+                            explanation: `Floor area = ${floorL} × ${floorB} = ${floorL * floorB} cm². Tile area = 2500 cm². Tiles = ${tiles}.`
+                        };
+                    }
+                ],
+                'g6-data-handling': [
+                    () => {
+                        const scaleVal = pick([5, 10, 20]);
+                        const symbols = randInt(4, 9);
+                        const total = scaleVal * symbols;
+                        return {
+                            question: `In a pictograph, 1 tree icon represents ${scaleVal} saplings planted. If a school row shows ${symbols} full tree icons, how many saplings were planted?`,
+                            hint: `Multiply the number of icons (${symbols}) by the scale (${scaleVal}).`,
+                            ...shuffleOptions(`${total} saplings`, [`${symbols + scaleVal} saplings`, `${total - scaleVal} saplings`, `${total + scaleVal} saplings`]),
+                            explanation: `${symbols} icons × ${scaleVal} saplings/icon = ${total} saplings.`
+                        };
+                    },
+                    () => {
+                        const tallyGroups = randInt(3, 6);
+                        const extra = randInt(1, 4);
+                        const freq = tallyGroups * 5 + extra;
+                        return {
+                            question: `In a frequency table, a score has ${tallyGroups} crossed tally bundles (|||| with a diagonal slash) and ${extra} single vertical strokes. What is its frequency?`,
+                            hint: `Each crossed tally bundle represents 5.`,
+                            ...shuffleOptions(freq, [tallyGroups * 4 + extra, tallyGroups + extra, freq + 5]),
+                            explanation: `(${tallyGroups} × 5) + ${extra} = ${freq}.`
+                        };
+                    }
+                ],
 
-                if (tName.includes('perimeter') || tName.includes('mensuration') || tName.includes('area') || tName.includes('surface') || tName.includes('circle')) {
-                    if (grade >= 9 && (tName.includes('surface') || tName.includes('volume'))) {
-                        const r = pick([7, 14, 21]);
-                        const h = randInt(6, 18);
-                        const vol = Math.round((1 / 3) * (22 / 7) * r * r * h);
-                        const wrong1 = Math.round((22 / 7) * r * r * h);
-                        const wrong2 = Math.round((2 / 3) * (22 / 7) * r * r * h);
-                        const wrong3 = Math.round((1 / 3) * (22 / 7) * r * h);
-                        const sh = shuffleOptions(`${vol} cm³`, [`${wrong1} cm³`, `${wrong2} cm³`, `${wrong3} cm³`]);
-                        qObj = {
-                            question: `A right circular cone has a base radius of ${r} cm and a vertical height of ${h} cm. Calculate its volume (use π = 22/7).`,
-                            hint: `Use the cone volume formula V = (1/3)πr²h and substitute r = ${r} and h = ${h}.`,
-                            ...sh,
-                            explanation: `V = (1/3) × (22/7) × ${r}² × ${h} = (1/3) × 22 × ${r / 7} × ${r} × ${h} = ${vol} cm³.`
+                // ---------------- GRADE 7 ----------------
+                'g7-integers': [
+                    () => {
+                        const a = -randInt(6, 15);
+                        const b = randInt(4, 12);
+                        const c = -randInt(2, 6);
+                        const ans = a * b * c;
+                        return {
+                            question: `Evaluate the product: (${a}) × ${b} × (${c})`,
+                            hint: `Multiplying two negative integers produces a positive result.`,
+                            ...shuffleOptions(ans, [-ans, a * b + c, ans + 12]),
+                            explanation: `(${a}) × (${c}) = ${a * c}; then ${a * c} × ${b} = ${ans}.`
                         };
-                    } else if (grade >= 10 && tName.includes('areas related')) {
-                        const r = pick([7, 14, 21]);
-                        const theta = pick([60, 90, 120]);
-                        const arc = Math.round((theta / 360) * 2 * (22 / 7) * r);
-                        const sh = shuffleOptions(`${arc} cm`, [`${arc * 2} cm`, `${Math.round(arc / 2)} cm`, `${arc + 7} cm`]);
-                        qObj = {
-                            question: `In a circle of radius ${r} cm, an arc subtends an angle of ${theta}° at the center. Find the length of the arc (use π = 22/7).`,
-                            hint: `Arc length L = (θ / 360°) × 2πr.`,
-                            ...sh,
-                            explanation: `L = (${theta}/360) × 2 × (22/7) × ${r} = ${arc} cm.`
+                    },
+                    () => {
+                        const perMin = randInt(4, 9);
+                        const mins = randInt(12, 25);
+                        const start = randInt(10, 30);
+                        const depth = start - perMin * mins;
+                        return {
+                            question: `An elevator descends into a mine shaft at ${perMin} m/min. If it starts from ${start} m above ground level, what will be its position after ${mins} minutes?`,
+                            hint: `Descent is negative: Position = ${start} - (${perMin} × ${mins}).`,
+                            ...shuffleOptions(`${depth} m (below ground)`, [`${Math.abs(depth) + start} m`, `-${perMin * mins} m`, `${depth + 10} m`]),
+                            explanation: `${start} - (${perMin} × ${mins}) = ${start} - ${perMin * mins} = ${depth} m.`
                         };
-                    } else {
+                    },
+                    () => {
+                        const x = -randInt(5, 16);
+                        const k = -randInt(4, 9);
+                        const prod = x * k;
+                        return {
+                            question: `Find the integer value that replaces the blank: (${k}) × [ ___ ] = ${prod}`,
+                            hint: `Divide ${prod} by (${k}). Same signs give a positive quotient.`,
+                            ...shuffleOptions(x, [-x, prod - k, x - 2]),
+                            explanation: `${prod} ÷ (${k}) = ${x}.`
+                        };
+                    }
+                ],
+                'g7-fractions-decimals': [
+                    () => {
+                        const n1 = randInt(2, 5);
+                        const d1 = pick([3, 5, 7]);
+                        const n2 = randInt(3, 8);
+                        const d2 = pick([4, 5, 9]);
+                        // (n1/d1) ÷ (n2/d2) = (n1*d2)/(d1*n2)
+                        const num = n1 * d2;
+                        const den = d1 * n2;
+                        const g = gcd(num, den);
+                        const ans = `${num / g}/${den / g}`;
+                        return {
+                            question: `Divide and simplify: (${n1}/${d1}) ÷ (${n2}/${d2})`,
+                            hint: `Multiply the first fraction by the reciprocal of the second: (${n1}/${d1}) × (${d2}/${n2}).`,
+                            ...shuffleOptions(ans, [`${(n1 * n2) / gcd(n1 * n2, d1 * d2)}/${(d1 * d2) / gcd(n1 * n2, d1 * d2)}`, `${den / g}/${num / g}`, `${num + 1}/${den}`]),
+                            explanation: `(${n1}/${d1}) × (${d2}/${n2}) = ${num}/${den} = ${ans}.`
+                        };
+                    },
+                    () => {
+                        const a = (randInt(12, 45) / 10).toFixed(1);
+                        const b = (randInt(15, 35) / 100).toFixed(2);
+                        const prod = (parseFloat(a) * parseFloat(b)).toFixed(3);
+                        return {
+                            question: `Calculate the product: ${a} × ${b}`,
+                            hint: `Multiply without decimal points first, then place the decimal 3 digits from the right.`,
+                            ...shuffleOptions(prod, [(parseFloat(prod) * 10).toFixed(2), (parseFloat(prod) / 10).toFixed(4), (parseFloat(a) + parseFloat(b)).toFixed(2)]),
+                            explanation: `${a} × ${b} = ${prod}.`
+                        };
+                    },
+                    () => {
+                        const dist = (randInt(185, 425) / 10).toFixed(1);
+                        const fuel = (randInt(15, 25) / 10).toFixed(1);
+                        const mileage = (parseFloat(dist) / parseFloat(fuel)).toFixed(1);
+                        return {
+                            question: `A scooter covers a distance of ${dist} km using ${fuel} litres of petrol. How much distance does it cover in 1 litre of petrol?`,
+                            hint: `Divide total distance (${dist}) by total fuel (${fuel}).`,
+                            ...shuffleOptions(`${mileage} km`, [`${(parseFloat(dist) * parseFloat(fuel)).toFixed(1)} km`, `${(parseFloat(mileage) + 2).toFixed(1)} km`, `${(parseFloat(mileage) - 1.5).toFixed(1)} km`]),
+                            explanation: `${dist} ÷ ${fuel} = ${mileage} km.`
+                        };
+                    }
+                ],
+                'g7-rational-numbers': [
+                    () => {
+                        const k = randInt(4, 11);
+                        const num = -k * randInt(2, 5);
+                        const den = k * randInt(6, 9);
+                        const g = gcd(num, den);
+                        const ans = `${num / g}/${den / g}`;
+                        return {
+                            question: `Reduce the rational number ${num}/${den} to its standard form.`,
+                            hint: `Divide numerator and denominator by their HCF (${g}) and ensure the denominator is positive.`,
+                            ...shuffleOptions(ans, [`${Math.abs(num / g)}/${den / g}`, `${num / 2}/${den / 2}`, `${den / g}/${num / g}`]),
+                            explanation: `Dividing both ${num} and ${den} by ${g} gives ${ans}.`
+                        };
+                    },
+                    () => {
+                        const num = -randInt(3, 7);
+                        const den = randInt(4, 9);
+                        return {
+                            question: `What is the additive inverse of ${num}/${den}?`,
+                            hint: `The additive inverse of a rational number p/q is -p/q so that their sum is 0.`,
+                            ...shuffleOptions(`${Math.abs(num)}/${den}`, [`${num}/${den}`, `${den}/${Math.abs(num)}`, `${den}/${num}`]),
+                            explanation: `Since (${num}/${den}) + (${Math.abs(num)}/${den}) = 0, the additive inverse is ${Math.abs(num)}/${den}.`
+                        };
+                    },
+                    () => {
+                        const a = -randInt(2, 5);
+                        const b = randInt(3, 7);
+                        const c = -randInt(1, 4);
+                        const d = randInt(2, 6);
+                        // (a/b) - (c/d)
+                        const num = a * d - c * b;
+                        const den = b * d;
+                        const g = gcd(num, den);
+                        const ans = `${num / g}/${den / g}`;
+                        return {
+                            question: `Evaluate: (${a}/${b}) - (${c}/${d})`,
+                            hint: `Subtracting (${c}/${d}) is equivalent to adding +${Math.abs(c)}/${d}.`,
+                            ...shuffleOptions(ans, [`${(a * d + c * b) / gcd(a * d + c * b, den)}/${den / gcd(a * d + c * b, den)}`, `${a - c}/${b - d || 1}`, `${num + 1}/${den}`]),
+                            explanation: `(${a * d} - (${c * b})) / ${den} = ${num}/${den} = ${ans}.`
+                        };
+                    }
+                ],
+                'g7-exponents': [
+                    () => {
+                        const base = randInt(2, 6);
+                        const m = randInt(4, 7);
+                        const n = randInt(3, 6);
+                        const k = randInt(2, 5);
+                        const exp = m + n - k;
+                        return {
+                            question: `Simplify using laws of exponents: (${base}⁵ × ${base}⁴) ÷ ${base}³`.replace('5', m).replace('4', n).replace('3', k),
+                            hint: `Use aᵐ × aⁿ = aᵐ⁺ⁿ and aᵐ ÷ aⁿ = aᵐ⁻ⁿ.`,
+                            ...shuffleOptions(`${base}^${exp}`, [`${base}^${m + n + k}`, `${base}^${m * n - k}`, `${base * 2}^${exp}`]),
+                            explanation: `${base}^(${m} + ${n} - ${k}) = ${base}^${exp}.`
+                        };
+                    },
+                    () => {
+                        const coeff = (randInt(12, 89) / 10).toFixed(1);
+                        const pow = randInt(6, 11);
+                        return {
+                            question: `Express (${coeff} × 10^${pow}) × 10² in standard scientific notation.`,
+                            hint: `Add the exponents of 10: 10^${pow} × 10² = 10^(${pow}+2).`,
+                            ...shuffleOptions(`${coeff} × 10^${pow + 2}`, [`${coeff} × 10^${pow * 2}`, `${coeff} × 10^${pow - 2}`, `${Number(coeff) * 10} × 10^${pow + 1}`]),
+                            explanation: `${coeff} × 10^(${pow} + 2) = ${coeff} × 10^${pow + 2}.`
+                        };
+                    },
+                    () => {
+                        const a = randInt(3, 9);
+                        const b = randInt(2, 8);
+                        const c = randInt(4, 12);
+                        return {
+                            question: `Find the numerical value of: (${a}⁰ + ${b}⁰) × ${c}⁰`,
+                            hint: `Any non-zero base raised to the power 0 equals 1 (x⁰ = 1).`,
+                            ...shuffleOptions(2, [0, 1, a + b]),
+                            explanation: `(1 + 1) × 1 = 2 × 1 = 2.`
+                        };
+                    }
+                ],
+                'g7-algebraic-expr': [
+                    () => {
+                        const a = randInt(4, 9);
+                        const b = randInt(2, 7);
+                        const c = randInt(3, 8);
+                        const d = randInt(1, 5);
+                        const x = randInt(2, 4);
+                        const y = -randInt(1, 3);
+                        const val = (a - c) * x + (b + d) * y;
+                        return {
+                            question: `Simplify (${a}x + ${b}y) - (${c}x - ${d}y) and find its value when x = ${x} and y = ${y}.`,
+                            hint: `First combine like terms: (${a} - ${c})x + (${b} + ${d})y, then substitute x and y.`,
+                            ...shuffleOptions(val, [(a + c) * x + (b - d) * y, val + 6, -val]),
+                            explanation: `Simplified expression = ${a - c}x + ${b + d}y. At x = ${x}, y = ${y}: ${a - c}(${x}) + ${b + d}(${y}) = ${val}.`
+                        };
+                    },
+                    () => {
+                        const c1 = randInt(5, 12);
+                        const c2 = randInt(3, 9);
+                        return {
+                            question: `What is the coefficient of x² in the algebraic expression: 7x³ - ${c1}x²y + ${c2}x - 9?`,
+                            hint: `Look at the term containing x² and take all remaining factors including its sign.`,
+                            ...shuffleOptions(`-${c1}y`, [`${c1}y`, `-${c1}`, `7`]),
+                            explanation: `In the term -${c1}x²y, the factor multiplying x² is -${c1}y.`
+                        };
+                    }
+                ],
+                'g7-simple-equations': [
+                    () => {
+                        const x = randInt(4, 14);
+                        const a = randInt(3, 7);
+                        const b = randInt(5, 16);
+                        const rhs = a * x - b;
+                        return {
+                            question: `Solve the linear equation: ${a}x - ${b} = ${rhs}`,
+                            hint: `Transpose -${b} to the RHS as +${b}, then divide by ${a}.`,
+                            ...shuffleOptions(`x = ${x}`, [`x = ${x + 2}`, `x = ${Math.max(1, x - 2)}`, `x = ${(rhs - b) / a}`]),
+                            explanation: `${a}x = ${rhs} + ${b} = ${rhs + b} ⇒ x = ${rhs + b} / ${a} = ${x}.`
+                        };
+                    },
+                    () => {
+                        const n = randInt(11, 25);
+                        const sum = 3 * n + 3;
+                        return {
+                            question: `The sum of three consecutive integers is ${sum}. What is the largest of these three integers?`,
+                            hint: `Let the three integers be x, x + 1, and x + 2, so 3x + 3 = ${sum}.`,
+                            ...shuffleOptions(n + 2, [n, n + 1, n + 3]),
+                            explanation: `3x + 3 = ${sum} ⇒ x = ${n}. Largest integer = ${n} + 2 = ${n + 2}.`
+                        };
+                    },
+                    () => {
+                        const b = randInt(8, 16);
+                        const l = 2 * b + 3;
+                        const p = 2 * (l + b);
+                        return {
+                            question: `The length of a rectangular hall is 3 metres more than twice its breadth. If its perimeter is ${p} m, find its breadth.`,
+                            hint: `Let breadth = b, length = 2b + 3. Set 2(l + b) = ${p}.`,
+                            ...shuffleOptions(`${b} m`, [`${l} m`, `${b + 2} m`, `${b - 2} m`]),
+                            explanation: `2(2b + 3 + b) = ${p} ⇒ 3b + 3 = ${p / 2} ⇒ b = ${b} m.`
+                        };
+                    }
+                ],
+                'g7-comparing-quantities': [
+                    () => {
+                        const cp = pick([400, 500, 800, 1200, 1500]);
+                        const profitPct = pick([10, 15, 20, 25]);
+                        const sp = cp + (cp * profitPct) / 100;
+                        return {
+                            question: `A shopkeeper buys an article for ₹${cp} and sells it at a profit of ${profitPct}%. Find the selling price (SP).`,
+                            hint: `SP = CP + (${profitPct}% of CP).`,
+                            ...shuffleOptions(`₹${sp}`, [`₹${cp - (cp * profitPct) / 100}`, `₹${cp + profitPct}`, `₹${sp + 50}`]),
+                            explanation: `Profit = ₹${(cp * profitPct) / 100}. SP = ${cp} + ${(cp * profitPct) / 100} = ₹${sp}.`
+                        };
+                    },
+                    () => {
+                        const p = pick([2000, 3000, 4000, 5000]);
+                        const r = pick([6, 8, 10, 12]);
+                        const t = pick([2, 3, 4]);
+                        const si = (p * r * t) / 100;
+                        const amt = p + si;
+                        return {
+                            question: `Find the total amount to be paid back at the end of ${t} years on a principal of ₹${p} at ${r}% per annum simple interest.`,
+                            hint: `SI = (P × R × T) / 100, and Total Amount = P + SI.`,
+                            ...shuffleOptions(`₹${amt}`, [`₹${si}`, `₹${amt + 200}`, `₹${p + r * t}`]),
+                            explanation: `SI = (${p} × ${r} × ${t}) / 100 = ₹${si}. Amount = ${p} + ${si} = ₹${amt}.`
+                        };
+                    },
+                    () => {
+                        const orig = pick([40, 50, 80, 120]);
+                        const incPct = pick([15, 20, 25, 30]);
+                        const nextVal = orig + (orig * incPct) / 100;
+                        return {
+                            question: `The price of a ticket increased from ₹${orig} to ₹${nextVal}. What is the percentage increase?`,
+                            hint: `% Increase = (Increase / Original Price) × 100.`,
+                            ...shuffleOptions(`${incPct}%`, [`${Math.round(((nextVal - orig) / nextVal) * 100)}%`, `${nextVal - orig}%`, `${incPct + 5}%`]),
+                            explanation: `Increase = ₹${nextVal - orig}. % Increase = (${nextVal - orig} / ${orig}) × 100 = ${incPct}%.`
+                        };
+                    }
+                ],
+                'g7-lines-angles': [
+                    () => {
+                        const x = randInt(25, 55);
+                        const sup = 180 - x;
+                        return {
+                            question: `Two supplementary angles are in the ratio ${x} : ${sup}. Find the measure of the smaller angle.`,
+                            hint: `Supplementary angles add up to 180°.`,
+                            ...shuffleOptions(`${x}°`, [`${sup}°`, `${90 - x}°`, `${x + 15}°`]),
+                            explanation: `Sum of parts = ${x + sup} = 180°, so the smaller angle is ${x}°.`
+                        };
+                    },
+                    () => {
+                        const a = randInt(45, 130);
+                        return {
+                            question: `A transversal intersects two parallel lines. If one interior angle is ${a}°, what is the measure of its co-interior (same-side interior) angle?`,
+                            hint: `Co-interior angles between parallel lines are supplementary (sum = 180°).`,
+                            ...shuffleOptions(`${180 - a}°`, [`${a}°`, `${Math.abs(90 - a)}°`, `${360 - a}°`]),
+                            explanation: `Co-interior angles sum to 180°, so 180° - ${a}° = ${180 - a}°.`
+                        };
+                    }
+                ],
+                'g7-triangles': [
+                    () => {
+                        const a1 = randInt(42, 74);
+                        const a2 = randInt(38, 68);
+                        const ext = a1 + a2;
+                        return {
+                            question: `In a triangle, two interior opposite angles measure ${a1}° and ${a2}°. Find the measure of the exterior angle formed by extending the third side.`,
+                            hint: `Exterior Angle Theorem: Exterior angle = sum of two interior opposite angles.`,
+                            ...shuffleOptions(`${ext}°`, [`${180 - ext}°`, `${Math.abs(a1 - a2)}°`, `${ext + 15}°`]),
+                            explanation: `Exterior angle = ${a1}° + ${a2}° = ${ext}°.`
+                        };
+                    },
+                    () => {
+                        const triples = [[6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]];
+                        const [a, b, c] = pick(triples);
+                        return {
+                            question: `A ladder ${c} m long reaches a window ${b} m above the ground on one side of a street. How far is the foot of the ladder from the wall?`,
+                            hint: `Apply Pythagoras Theorem: Base² + Height² = Hypotenuse².`,
+                            ...shuffleOptions(`${a} m`, [`${c - b} m`, `${a + 2} m`, `${b - a} m`]),
+                            explanation: `Distance = √(${c}² - ${b}²) = √(${c * c - b * b}) = ${a} m.`
+                        };
+                    }
+                ],
+                'g7-mensuration': [
+                    () => {
                         const l = randInt(12, 28);
                         const b = randInt(7, 14);
-                        const r = 7;
                         const rectArea = l * b;
                         const qCircle = 38.5;
                         const ans = (rectArea + qCircle).toFixed(1);
-                        const sh = shuffleOptions(`${ans} cm²`, [`${(rectArea - qCircle).toFixed(1)} cm²`, `${(rectArea + 154).toFixed(1)} cm²`, `${(rectArea + 77).toFixed(1)} cm²`]);
-                        qObj = {
-                            question: `A rectangular plate measures ${l} cm by ${b} cm and has a quarter-circle of radius ${r} cm attached outside one corner. Find the total area (use π = 22/7).`,
-                            hint: `Total Area = Area of Rectangle (l × b) + (1/4) × πr².`,
-                            ...sh,
-                            explanation: `Rectangle area = ${l} × ${b} = ${rectArea} cm². Quarter-circle area = (1/4) × (22/7) × 7² = 38.5 cm². Total = ${ans} cm².`
+                        return {
+                            question: `A rectangular plate measures ${l} cm by ${b} cm and has a quarter-circle of radius 7 cm attached outside one corner. Find the total area (use π = 22/7).`,
+                            hint: `Total Area = Rectangle Area (l × b) + (1/4) × πr².`,
+                            ...shuffleOptions(`${ans} cm²`, [`${(rectArea - qCircle).toFixed(1)} cm²`, `${(rectArea + 154).toFixed(1)} cm²`, `${(rectArea + 77).toFixed(1)} cm²`]),
+                            explanation: `Rectangle = ${rectArea} cm², Quarter-circle = (1/4)(22/7)(49) = 38.5 cm². Total = ${ans} cm².`
+                        };
+                    },
+                    () => {
+                        const base = randInt(14, 26);
+                        const h = randInt(8, 16);
+                        const area = base * h;
+                        return {
+                            question: `Find the area of a parallelogram whose base is ${base} cm and corresponding altitude (height) is ${h} cm.`,
+                            hint: `Area of a parallelogram = Base × Height.`,
+                            ...shuffleOptions(`${area} cm²`, [`${area / 2} cm²`, `${2 * (base + h)} cm²`, `${area + base} cm²`]),
+                            explanation: `Area = ${base} cm × ${h} cm = ${area} cm².`
+                        };
+                    },
+                    () => {
+                        const r = pick([7, 14, 21, 28]);
+                        const circ = 2 * (22 / 7) * r;
+                        return {
+                            question: `A circular garden has a radius of ${r} m. Find the length of fencing required to enclose it once (use π = 22/7).`,
+                            hint: `Circumference C = 2πr.`,
+                            ...shuffleOptions(`${circ} m`, [`${(22 / 7) * r * r} m`, `${circ / 2} m`, `${circ + 14} m`]),
+                            explanation: `C = 2 × (22/7) × ${r} = ${circ} m.`
                         };
                     }
-                } else if (tName.includes('quadratic')) {
-                    const r1 = randInt(2, 7);
-                    const r2 = randInt(3, 9);
-                    const b = -(r1 + r2);
-                    const c = r1 * r2;
-                    const disc = b * b - 4 * c;
-                    const sh = shuffleOptions(`x = ${r1}, ${r2}`, [`x = -${r1}, -${r2}`, `x = ${r1}, -${r2}`, `x = ${r1 + 1}, ${r2 - 1}`]);
-                    qObj = {
-                        question: `Find the roots of the quadratic equation: x² ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}x + ${c} = 0.`,
-                        hint: `Split the middle term into two numbers whose sum is ${b} and product is ${c} (or check discriminant D = b² - 4ac = ${disc}).`,
-                        ...sh,
-                        explanation: `Factoring x² ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}x + ${c} = 0 gives (x - ${r1})(x - ${r2}) = 0, so x = ${r1} or x = ${r2}.`
-                    };
-                } else if (tName.includes('arithmetic progression')) {
-                    const a = randInt(3, 15);
-                    const d = randInt(3, 8);
-                    const n = randInt(10, 18);
-                    const nth = a + (n - 1) * d;
-                    const sh = shuffleOptions(nth, [a + n * d, nth - d, nth + a]);
-                    qObj = {
-                        question: `Find the ${n}th term of the Arithmetic Progression (AP): ${a}, ${a + d}, ${a + 2 * d}, ${a + 3 * d}, ...`,
-                        hint: `Use the nth term formula aₙ = a + (n - 1)d where a = ${a} and d = ${d}.`,
-                        ...sh,
-                        explanation: `Here a = ${a}, d = ${d}, n = ${n}. Thus a_${n} = ${a} + (${n} - 1) × ${d} = ${a} + ${(n - 1) * d} = ${nth}.`
-                    };
-                } else if (tName.includes('trigonometry')) {
-                    if (tName.includes('application') || tName.includes('height')) {
-                        const dist = pick([10, 15, 20, 30, 45]);
-                        const sh = shuffleOptions(`${dist}√3 m`, [`${dist} m`, `${dist}/√3 m`, `${dist * 2} m`]);
-                        qObj = {
-                            question: `From a point on level ground ${dist} m away from the foot of a vertical tower, the angle of elevation of the top of the tower is 60°. Find the height of the tower.`,
-                            hint: `Use tan(60°) = Opposite / Adjacent = Height / ${dist}, recalling tan(60°) = √3.`,
-                            ...sh,
-                            explanation: `tan(60°) = h / ${dist} ⇒ √3 = h / ${dist} ⇒ h = ${dist}√3 m.`
+                ],
+                'g7-symmetry': [
+                    () => {
+                        const n = pick([5, 6, 8, 10]);
+                        const names = { 5: 'regular pentagon', 6: 'regular hexagon', 8: 'regular octagon', 10: 'regular decagon' };
+                        return {
+                            question: `How many lines of symmetry and what order of rotational symmetry does a ${names[n]} have?`,
+                            hint: `A regular n-sided polygon has n lines of symmetry and rotational symmetry of order n.`,
+                            ...shuffleOptions(`${n} lines, order ${n}`, [`${n / 2} lines, order ${n}`, `${n} lines, order 2`, `2 lines, order ${n}`]),
+                            explanation: `A ${names[n]} has ${n} lines of symmetry and rotational symmetry of order ${n}.`
                         };
-                    } else {
+                    },
+                    () => {
+                        const f = randInt(6, 12);
+                        const v = randInt(6, 12);
+                        const e = f + v - 2;
+                        return {
+                            question: `Using Euler's Formula (F + V - E = 2), find the number of edges (E) of a polyhedron that has ${f} faces and ${v} vertices.`,
+                            hint: `Rearrange Euler's formula to E = F + V - 2.`,
+                            ...shuffleOptions(e, [f + v + 2, f + v, Math.abs(f - v) + 2]),
+                            explanation: `E = ${f} + ${v} - 2 = ${e} edges.`
+                        };
+                    }
+                ],
+                'g7-data-handling': [
+                    () => {
+                        const data = [randInt(10, 15), randInt(16, 20), randInt(21, 25), randInt(26, 30), randInt(31, 38)];
+                        const median = data[2];
+                        return {
+                            question: `Find the median of the dataset: ${data[3]}, ${data[0]}, ${data[4]}, ${data[1]}, ${data[2]}.`,
+                            hint: `Arrange the 5 numbers in ascending order first, then pick the middle (3rd) value.`,
+                            ...shuffleOptions(median, [data[3], data[1], Math.round(data.reduce((a, b) => a + b, 0) / 5)]),
+                            explanation: `Sorted: ${data.join(', ')}. The middle value is ${median}.`
+                        };
+                    },
+                    () => {
+                        const modeVal = randInt(14, 22);
+                        const arr = [modeVal, modeVal - 3, modeVal + 4, modeVal, modeVal + 1, modeVal, modeVal - 2];
+                        return {
+                            question: `Identify the mode of the observations: ${arr.join(', ')}.`,
+                            hint: `The mode is the value that occurs most frequently in the dataset.`,
+                            ...shuffleOptions(modeVal, [modeVal + 1, modeVal - 2, modeVal + 4]),
+                            explanation: `${modeVal} appears 3 times, more than any other observation.`
+                        };
+                    }
+                ],
+
+                // ---------------- GRADE 8 ----------------
+                'g8-rational-numbers': [
+                    () => {
+                        const a = -randInt(3, 8);
+                        const b = randInt(5, 11);
+                        return {
+                            question: `Find the multiplicative inverse (reciprocal) of (${a}/${b}) × (-1).`,
+                            hint: `First simplify (${a}/${b}) × (-1) = ${Math.abs(a)}/${b}, then swap numerator and denominator.`,
+                            ...shuffleOptions(`${b}/${Math.abs(a)}`, [`${a}/${b}`, `-${b}/${Math.abs(a)}`, `${Math.abs(a)}/${b}`]),
+                            explanation: `(${a}/${b}) × (-1) = ${Math.abs(a)}/${b}. Its reciprocal is ${b}/${Math.abs(a)}.`
+                        };
+                    },
+                    () => {
+                        const x = randInt(2, 5);
+                        const y = randInt(7, 11);
+                        return {
+                            question: `Which property of rational numbers is illustrated by: (${x}/${y}) × [ (3/4) + (-5/6) ] = (${x}/${y} × 3/4) + (${x}/${y} × -5/6)?`,
+                            hint: `Multiplication is distributed over addition inside the brackets.`,
+                            ...shuffleOptions('Distributivity of multiplication over addition', ['Commutative property', 'Associative property of addition', 'Additive identity property']),
+                            explanation: `a(b + c) = ab + ac is the Distributive Property.`
+                        };
+                    }
+                ],
+                'g8-linear-equations': [
+                    () => {
+                        const x = randInt(3, 11);
+                        const a = randInt(5, 9);
+                        const c = randInt(2, 4);
+                        const b = randInt(2, 10);
+                        const d = (a - c) * x + b;
+                        return {
+                            question: `Solve for x: ${a}x + ${b} = ${c}x + ${d}`,
+                            hint: `Collect variable terms on the LHS (${a}x - ${c}x) and constants on the RHS (${d} - ${b}).`,
+                            ...shuffleOptions(`x = ${x}`, [`x = ${x + 2}`, `x = ${(d + b) / (a + c)}`, `x = ${Math.max(1, x - 2)}`]),
+                            explanation: `(${a} - ${c})x = ${d} - ${b} ⇒ ${a - c}x = ${d - b} ⇒ x = ${x}.`
+                        };
+                    },
+                    () => {
+                        const tens = randInt(2, 5);
+                        const ones = tens + 3;
+                        const num = 10 * tens + ones;
+                        const rev = 10 * ones + tens;
+                        return {
+                            question: `The units digit of a two-digit number exceeds its tens digit by 3. The sum of the number and the number obtained by reversing its digits is ${num + rev}. Find the original number.`,
+                            hint: `Let tens digit = x and units digit = x + 3. Original number = 10x + (x + 3) = 11x + 3.`,
+                            ...shuffleOptions(num, [rev, num + 11, num - 9]),
+                            explanation: `(11x + 3) + (11x + 30) = ${num + rev} ⇒ 22x + 33 = ${num + rev} ⇒ x = ${tens}, so number = ${num}.`
+                        };
+                    }
+                ],
+                'g8-quadrilaterals': [
+                    () => {
+                        const n = pick([6, 8, 9, 10, 12]);
+                        const ext = 360 / n;
+                        return {
+                            question: `Find the measure of each exterior angle of a regular polygon of ${n} sides.`,
+                            hint: `The sum of exterior angles of any polygon is 360°. Divide 360° by ${n}.`,
+                            ...shuffleOptions(`${ext}°`, [`${180 - ext}°`, `${(n - 2) * 180}°`, `${ext + 10}°`]),
+                            explanation: `Each exterior angle = 360° / ${n} = ${ext}°.`
+                        };
+                    },
+                    () => {
+                        const d1 = randInt(6, 12) * 2;
+                        const d2 = randInt(5, 10) * 2;
+                        const side = Math.hypot(d1 / 2, d2 / 2);
+                        if (Number.isInteger(side)) {
+                            return {
+                                question: `The diagonals of a rhombus measure ${d1} cm and ${d2} cm. Find the length of each side of the rhombus.`,
+                                hint: `Diagonals of a rhombus bisect each other at 90°, forming 4 right triangles with legs ${d1 / 2} cm and ${d2 / 2} cm.`,
+                                ...shuffleOptions(`${side} cm`, [`${(d1 + d2) / 2} cm`, `${side * 2} cm`, `${Math.abs(d1 - d2)} cm`]),
+                                explanation: `Half-diagonals are ${d1 / 2} cm and ${d2 / 2} cm. Side = √(${(d1 / 2) ** 2} + ${(d2 / 2) ** 2}) = ${side} cm.`
+                            };
+                        }
+                        const a = randInt(55, 80);
+                        return {
+                            question: `In a parallelogram ABCD, ∠A = ${a}°. What is the measure of the adjacent angle ∠B?`,
+                            hint: `Adjacent angles in a parallelogram are supplementary (sum to 180°).`,
+                            ...shuffleOptions(`${180 - a}°`, [`${a}°`, `${360 - a}°`, `${90 - a > 0 ? 90 - a : a - 20}°`]),
+                            explanation: `∠A + ∠B = 180° ⇒ ∠B = 180° - ${a}° = ${180 - a}°.`
+                        };
+                    }
+                ],
+                'g8-squares-roots': [
+                    () => {
+                        const m = randInt(4, 11);
+                        const t1 = 2 * m;
+                        const t2 = m * m - 1;
+                        const t3 = m * m + 1;
+                        return {
+                            question: `If one member of a Pythagorean triplet is ${t1} (2m = ${t1}), find the largest member of the triplet.`,
+                            hint: `For any m > 1, (2m, m² - 1, m² + 1) forms a Pythagorean triplet.`,
+                            ...shuffleOptions(t3, [t2, t3 + 2, t1 * 2]),
+                            explanation: `2m = ${t1} ⇒ m = ${m}. Largest member = m² + 1 = ${m}² + 1 = ${t3}.`
+                        };
+                    },
+                    () => {
+                        const k = randInt(14, 29);
+                        const sq = k * k;
+                        return {
+                            question: `How many non-square natural numbers lie between ${k}² and ${k + 1}²?`,
+                            hint: `Between n² and (n + 1)², there are always 2n non-square natural numbers.`,
+                            ...shuffleOptions(2 * k, [2 * k + 1, 2 * k - 1, k]),
+                            explanation: `Number of non-square numbers = 2 × ${k} = ${2 * k}.`
+                        };
+                    }
+                ],
+                'g8-cubes-roots': [
+                    () => {
+                        const root = randInt(6, 15);
+                        const cube = root * root * root;
+                        return {
+                            question: `Find the cube root of ${cube.toLocaleString()} using prime factorization.`,
+                            hint: `Group prime factors in triplets to find ∛${cube.toLocaleString()}.`,
+                            ...shuffleOptions(root, [root + 2, Math.max(2, root - 2), root * 3]),
+                            explanation: `${root} × ${root} × ${root} = ${cube.toLocaleString()}, so ∛${cube.toLocaleString()} = ${root}.`
+                        };
+                    },
+                    () => {
+                        const n = randInt(3, 8);
+                        const num = n * n * 2;
+                        return {
+                            question: `What is the smallest natural number by which ${num} must be multiplied so that the product becomes a perfect cube?`,
+                            hint: `Prime factorize ${num} = 2 × ${n}² and see which prime factors need to complete a triplet.`,
+                            ...shuffleOptions(4 * n, [2, n, 2 * n]),
+                            explanation: `Completing the cube triplets requires multiplying by ${4 * n}.`
+                        };
+                    }
+                ],
+                'g8-comparing-quantities': [
+                    () => {
+                        const p = pick([5000, 8000, 10000, 12000]);
+                        const r = pick([5, 10, 20]);
+                        const amt = Math.round(p * Math.pow(1 + r / 100, 2));
+                        const ci = amt - p;
+                        return {
+                            question: `Find the Compound Interest (CI) on ₹${p.toLocaleString()} for 2 years at ${r}% per annum compounded annually.`,
+                            hint: `A = P(1 + R/100)² and CI = A - P.`,
+                            ...shuffleOptions(`₹${ci.toLocaleString()}`, [`₹${amt.toLocaleString()}`, `₹${((p * r * 2) / 100).toLocaleString()}`, `₹${(ci + 100).toLocaleString()}`]),
+                            explanation: `A = ${p}(1 + ${r}/100)² = ₹${amt}. CI = ${amt} - ${p} = ₹${ci}.`
+                        };
+                    },
+                    () => {
+                        const mp = pick([800, 1200, 1500, 2000]);
+                        const disc = pick([10, 15, 20, 25]);
+                        const sp = mp - (mp * disc) / 100;
+                        return {
+                            question: `A jacket marked at ₹${mp} is sold at a discount of ${disc}%. Find its sale price.`,
+                            hint: `Sale Price = Marked Price - (${disc}% of Marked Price).`,
+                            ...shuffleOptions(`₹${sp}`, [`₹${mp + (mp * disc) / 100}`, `₹${mp - disc}`, `₹${sp - 40}`]),
+                            explanation: `Discount = ₹${(mp * disc) / 100}. Sale Price = ${mp} - ${(mp * disc) / 100} = ₹${sp}.`
+                        };
+                    }
+                ],
+                'g8-algebraic-identities': [
+                    () => {
+                        const k = randInt(2, 7);
+                        const val = k * k - 2;
+                        return {
+                            question: `If (x + 1/x) = ${k}, find the value of (x² + 1/x²) using a suitable algebraic identity.`,
+                            hint: `Square both sides of (x + 1/x) = ${k}: (x + 1/x)² = x² + 2 + 1/x².`,
+                            ...shuffleOptions(val, [k * k + 2, k * k, 2 * k]),
+                            explanation: `x² + 1/x² = ${k}² - 2 = ${k * k} - 2 = ${val}.`
+                        };
+                    },
+                    () => {
+                        const a = randInt(2, 6);
+                        const b = randInt(3, 9);
+                        const ans = 10000 + (a + b) * 100 + a * b;
+                        return {
+                            question: `Evaluate ${100 + a} × ${100 + b} using the identity (x + a)(x + b) = x² + (a + b)x + ab.`,
+                            hint: `Set x = 100, a = ${a}, and b = ${b}.`,
+                            ...shuffleOptions(ans.toLocaleString(), [(ans + 100).toLocaleString(), (10000 + a * b).toLocaleString(), (ans - 10).toLocaleString()]),
+                            explanation: `100² + (${a} + ${b})(100) + (${a} × ${b}) = 10000 + ${(a + b) * 100} + ${a * b} = ${ans.toLocaleString()}.`
+                        };
+                    }
+                ],
+                'g8-factorisation': [
+                    () => {
+                        const p = randInt(2, 6);
+                        const q = randInt(3, 8);
+                        const b = p + q;
+                        const c = p * q;
+                        return {
+                            question: `Factorise the quadratic expression: x² + ${b}x + ${c}`,
+                            hint: `Find two numbers whose sum is ${b} and product is ${c}.`,
+                            ...shuffleOptions(`(x + ${p})(x + ${q})`, [`(x - ${p})(x - ${q})`, `(x + ${b})(x + ${c})`, `(x + ${p})(x - ${q})`]),
+                            explanation: `Splitting the middle term ${b}x = ${p}x + ${q}x gives (x + ${p})(x + ${q}).`
+                        };
+                    },
+                    () => {
+                        const a = randInt(2, 6);
+                        const b = randInt(3, 9);
+                        return {
+                            question: `Factorise using difference of squares: ${a * a}p² - ${b * b}q²`,
+                            hint: `Apply a² - b² = (a + b)(a - b).`,
+                            ...shuffleOptions(`(${a}p + ${b}q)(${a}p - ${b}q)`, [`(${a}p - ${b}q)²`, `(${a * a}p + ${b * b}q)(p - q)`, `(${a}p + ${b}q)²`]),
+                            explanation: `(${a}p)² - (${b}q)² = (${a}p + ${b}q)(${a}p - ${b}q).`
+                        };
+                    }
+                ],
+                'g8-mensuration': [
+                    () => {
+                        const r = pick([7, 14]);
+                        const h = randInt(10, 20);
+                        const vol = (22 / 7) * r * r * h;
+                        return {
+                            question: `Find the volume of a right circular cylinder of base radius ${r} cm and height ${h} cm (use π = 22/7).`,
+                            hint: `Volume of a cylinder V = πr²h.`,
+                            ...shuffleOptions(`${vol.toLocaleString()} cm³`, [`${(2 * (22 / 7) * r * h).toLocaleString()} cm³`, `${(vol / 2).toLocaleString()} cm³`, `${(vol + 154).toLocaleString()} cm³`]),
+                            explanation: `V = (22/7) × ${r}² × ${h} = ${vol.toLocaleString()} cm³.`
+                        };
+                    },
+                    () => {
+                        const p1 = randInt(12, 22);
+                        const p2 = randInt(18, 30);
+                        const h = randInt(6, 14);
+                        const area = 0.5 * (p1 + p2) * h;
+                        return {
+                            question: `The parallel sides of a trapezium measure ${p1} cm and ${p2} cm, and the perpendicular distance between them is ${h} cm. Find its area.`,
+                            hint: `Area of trapezium = 1/2 × (sum of parallel sides) × height.`,
+                            ...shuffleOptions(`${area} cm²`, [`${(p1 + p2) * h} cm²`, `${0.5 * p1 * p2} cm²`, `${area + 12} cm²`]),
+                            explanation: `Area = 1/2 × (${p1} + ${p2}) × ${h} = ${area} cm².`
+                        };
+                    }
+                ],
+                'g8-exponents-powers': [
+                    () => {
+                        const num = randInt(2, 5);
+                        const den = randInt(3, 7);
+                        const p = randInt(2, 3);
+                        return {
+                            question: `Evaluate: (${num}/${den})^(-${p})`,
+                            hint: `By the negative exponent law, (a/b)^(-n) = (b/a)^n.`,
+                            ...shuffleOptions(`${Math.pow(den, p)}/${Math.pow(num, p)}`, [`${Math.pow(num, p)}/${Math.pow(den, p)}`, `-${Math.pow(den, p)}/${Math.pow(num, p)}`, `${den * p}/${num * p}`]),
+                            explanation: `(${num}/${den})^(-${p}) = (${den}/${num})^${p} = ${Math.pow(den, p)}/${Math.pow(num, p)}.`
+                        };
+                    },
+                    () => {
+                        const d = (randInt(15, 85) / 10).toFixed(1);
+                        const zeros = randInt(4, 7);
+                        const str = `0.${'0'.repeat(zeros)}${d.replace('.', '')}`;
+                        return {
+                            question: `Write the very small decimal ${str} in standard form.`,
+                            hint: `Move the decimal point ${zeros + 1} places to the right, giving a negative exponent of 10.`,
+                            ...shuffleOptions(`${d} × 10^(-${zeros + 1})`, [`${d} × 10^(-${zeros})`, `${d} × 10^${zeros + 1}`, `${Number(d) * 10} × 10^(-${zeros + 2})`]),
+                            explanation: `Moving the decimal ${zeros + 1} places right gives ${d} × 10^(-${zeros + 1}).`
+                        };
+                    }
+                ],
+                'g8-direct-inverse': [
+                    () => {
+                        const w1 = pick([12, 15, 18, 20]);
+                        const d1 = pick([10, 12, 16, 24]);
+                        const totalWork = w1 * d1;
+                        const w2 = pick([6, 8, 10, 15, 24, 30].filter(v => totalWork % v === 0 && v !== w1)) || w1 / 2;
+                        const d2 = totalWork / w2;
+                        return {
+                            question: `If ${w1} workers can build a wall in ${d1} days, how many days will ${w2} workers take to build the same wall working at the same pace?`,
+                            hint: `More workers take fewer days (Inverse Proportion): x₁y₁ = x₂y₂.`,
+                            ...shuffleOptions(`${d2} days`, [`${Math.round((w2 * d1) / w1)} days`, `${d2 + 4} days`, `${Math.abs(d1 - w2) + 5} days`]),
+                            explanation: `${w1} × ${d1} = ${w2} × d₂ ⇒ d₂ = ${totalWork} / ${w2} = ${d2} days.`
+                        };
+                    }
+                ],
+                'g8-graphs-data': [
+                    () => {
+                        const x = randInt(2, 9);
+                        return {
+                            question: `Where does the point P(${x}, 0) lie on the Cartesian coordinate plane?`,
+                            hint: `Any point whose y-coordinate (ordinate) is 0 lies directly on a horizontal axis.`,
+                            ...shuffleOptions('On the x-axis', ['On the y-axis', 'In Quadrant I', 'At the origin']),
+                            explanation: `Since the y-coordinate is 0 and x ≠ 0, P(${x}, 0) lies on the x-axis.`
+                        };
+                    },
+                    () => {
+                        const pct = pick([15, 20, 25, 30, 40]);
+                        const deg = (pct / 100) * 360;
+                        return {
+                            question: `In a pie chart representing a family's monthly budget, ${pct}% is spent on education. What is the central angle of this sector?`,
+                            hint: `A complete circle has 360°. Multiply (${pct}/100) × 360°.`,
+                            ...shuffleOptions(`${deg}°`, [`${pct}°`, `${180 - deg}°`, `${deg / 2}°`]),
+                            explanation: `Central angle = (${pct}/100) × 360° = ${deg}°.`
+                        };
+                    }
+                ],
+
+                // ---------------- GRADE 9 ----------------
+                'g9-number-systems': [
+                    () => {
+                        const a = randInt(3, 6);
+                        const b = randInt(2, 5);
+                        const num = a * a - b;
+                        return {
+                            question: `Rationalize the denominator of: ${num} / (${a} - √${b})`,
+                            hint: `Multiply numerator and denominator by the conjugate (${a} + √${b}) and use (x - y)(x + y) = x² - y².`,
+                            ...shuffleOptions(`${a} + √${b}`, [`${a} - √${b}`, `(${a} + √${b}) / ${a + b}`, `${num}(${a} + √${b})`]),
+                            explanation: `[${num}(${a} + √${b})] / (${a}² - ${b}) = [${num}(${a} + √${b})] / ${num} = ${a} + √${b}.`
+                        };
+                    },
+                    () => {
+                        const base = pick([16, 32, 64, 81, 125]);
+                        const map = { 16: ['3/4', 8], 32: ['2/5', 4], 64: ['2/3', 16], 81: ['3/4', 27], 125: ['2/3', 25] };
+                        const [expStr, ans] = map[base];
+                        return {
+                            question: `Evaluate: ${base}^(${expStr})`,
+                            hint: `Rewrite ${base} as a prime power first, then apply (aᵐ)ⁿ = aᵐⁿ.`,
+                            ...shuffleOptions(ans, [ans * 2, Math.round(base / 2), ans + 4]),
+                            explanation: `Simplifying ${base}^(${expStr}) yields ${ans}.`
+                        };
+                    }
+                ],
+                'g9-polynomials': [
+                    () => {
+                        const a = randInt(1, 3);
+                        const c = randInt(2, 7);
+                        const rem = 2 * Math.pow(a, 3) - 3 * Math.pow(a, 2) + c;
+                        return {
+                            question: `Using the Remainder Theorem, find the remainder when p(x) = 2x³ - 3x² + ${c} is divided by (x - ${a}).`,
+                            hint: `By the Remainder Theorem, dividing p(x) by (x - ${a}) leaves remainder p(${a}).`,
+                            ...shuffleOptions(rem, [rem + 4, -rem, c]),
+                            explanation: `p(${a}) = 2(${a})³ - 3(${a})² + ${c} = ${2 * Math.pow(a, 3)} - ${3 * Math.pow(a, 2)} + ${c} = ${rem}.`
+                        };
+                    },
+                    () => {
+                        const a = randInt(2, 5);
+                        const b = randInt(2, 4);
+                        const c = randInt(1, 3);
+                        return {
+                            question: `Expand using a suitable identity: (${a}x + ${b}y - ${c}z)²`,
+                            hint: `Use (A + B + C)² = A² + B² + C² + 2AB + 2BC + 2CA.`,
+                            ...shuffleOptions(
+                                `${a * a}x² + ${b * b}y² + ${c * c}z² + ${2 * a * b}xy - ${2 * b * c}yz - ${2 * a * c}xz`,
+                                [
+                                    `${a * a}x² + ${b * b}y² - ${c * c}z² + ${2 * a * b}xy - ${2 * b * c}yz - ${2 * a * c}xz`,
+                                    `${a * a}x² + ${b * b}y² + ${c * c}z² + ${a * b}xy - ${b * c}yz - ${a * c}xz`,
+                                    `${a * a}x² + ${b * b}y² + ${c * c}z² + ${2 * a * b}xy + ${2 * b * c}yz + ${2 * a * c}xz`
+                                ]
+                            ),
+                            explanation: `Applying (A + B + C)² gives ${a * a}x² + ${b * b}y² + ${c * c}z² + ${2 * a * b}xy - ${2 * b * c}yz - ${2 * a * c}xz.`
+                        };
+                    }
+                ],
+                'g9-coordinate-geometry': [
+                    () => {
+                        const x = -randInt(2, 9);
+                        const y = randInt(3, 11);
+                        return {
+                            question: `For the point A(${x}, ${y}), what is the value of (abscissa) - (ordinate)?`,
+                            hint: `Abscissa is the x-coordinate (${x}) and ordinate is the y-coordinate (${y}).`,
+                            ...shuffleOptions(x - y, [y - x, x + y, Math.abs(x) - y]),
+                            explanation: `Abscissa = ${x}, Ordinate = ${y}. Difference = ${x} - ${y} = ${x - y}.`
+                        };
+                    },
+                    () => {
+                        const x = -randInt(2, 8);
+                        const y = -randInt(2, 8);
+                        return {
+                            question: `In which quadrant does the point (${x}, ${y}) lie?`,
+                            hint: `Check the signs of (x, y): (-, -) lies in Quadrant III.`,
+                            ...shuffleOptions('Quadrant III', ['Quadrant I', 'Quadrant II', 'Quadrant IV']),
+                            explanation: `Both x < 0 and y < 0, placing (${x}, ${y}) in Quadrant III.`
+                        };
+                    }
+                ],
+                'g9-linear-two-var': [
+                    () => {
+                        const x = randInt(2, 5);
+                        const y = randInt(1, 4);
+                        const k = 3 * x + 4 * y;
+                        return {
+                            question: `Find the value of k if x = ${x}, y = ${y} is a solution of the linear equation 3x + 4y = k.`,
+                            hint: `Substitute x = ${x} and y = ${y} directly into 3x + 4y = k.`,
+                            ...shuffleOptions(k, [4 * x + 3 * y, k + 3, k - 4]),
+                            explanation: `k = 3(${x}) + 4(${y}) = ${3 * x} + ${4 * y} = ${k}.`
+                        };
+                    },
+                    () => {
+                        const a = randInt(2, 6);
+                        const b = randInt(3, 8);
+                        const c = randInt(5, 14);
+                        return {
+                            question: `Express the linear equation ${a}x = ${b}y - ${c} in standard form ax + by + c = 0 and identify the value of c.`,
+                            hint: `Move all terms to the LHS: ${a}x - ${b}y + ${c} = 0.`,
+                            ...shuffleOptions(c, [-c, -b, a]),
+                            explanation: `Rearranging gives ${a}x - ${b}y + ${c} = 0, so c = ${c}.`
+                        };
+                    }
+                ],
+                'g9-lines-angles': [
+                    () => {
+                        const r1 = randInt(2, 4);
+                        const r2 = randInt(5, 7);
+                        const unit = 180 / (r1 + r2);
+                        const a1 = Math.round(r1 * unit);
+                        const a2 = 180 - a1;
+                        return {
+                            question: `Two lines AB and CD intersect at O. If ∠AOC and ∠COB form a linear pair in the ratio ${r1} : ${r2}, find ∠AOD (vertically opposite to ∠COB).`,
+                            hint: `Linear pair angles add to 180°, and vertically opposite angles are equal.`,
+                            ...shuffleOptions(`${a2}°`, [`${a1}°`, `${90 - a1 > 0 ? 90 - a1 : 45}°`, `${a2 + 12}°`]),
+                            explanation: `∠COB = (${r2}/${r1 + r2}) × 180° = ${a2}°. Vertically opposite ∠AOD = ${a2}°.`
+                        };
+                    }
+                ],
+                'g9-triangles-congruence': [
+                    () => {
+                        const a = randInt(40, 70);
+                        return {
+                            question: `In an isosceles triangle ABC with AB = AC, if the vertex angle ∠A = ${a}°, find the measure of base angle ∠B.`,
+                            hint: `Angles opposite to equal sides are equal (∠B = ∠C), and ∠A + ∠B + ∠C = 180°.`,
+                            ...shuffleOptions(`${(180 - a) / 2}°`, [`${180 - a}°`, `${a}°`, `${(180 - a) / 2 + 10}°`]),
+                            explanation: `2∠B = 180° - ${a}° = ${180 - a}° ⇒ ∠B = ${(180 - a) / 2}°.`
+                        };
+                    }
+                ],
+                'g9-quadrilaterals': [
+                    () => {
+                        const bc = randInt(10, 24);
+                        return {
+                            question: `In △ABC, D and E are the mid-points of sides AB and AC respectively. If BC = ${bc} cm, find the length of segment DE.`,
+                            hint: `By the Mid-Point Theorem, the segment joining mid-points of two sides is half of the third side.`,
+                            ...shuffleOptions(`${bc / 2} cm`, [`${bc} cm`, `${bc * 2} cm`, `${bc / 2 + 2} cm`]),
+                            explanation: `By Mid-Point Theorem, DE = (1/2) × BC = (1/2) × ${bc} = ${bc / 2} cm.`
+                        };
+                    }
+                ],
+                'g9-circles': [
+                    () => {
+                        const ang = randInt(35, 65);
+                        return {
+                            question: `An arc PQ of a circle subtends an angle of ${2 * ang}° at the center O. What angle does it subtend at any point R on the remaining part of the circle?`,
+                            hint: `The angle subtended by an arc at the center is double the angle subtended by it at the remaining circle.`,
+                            ...shuffleOptions(`${ang}°`, [`${2 * ang}°`, `${4 * ang}°`, `${180 - ang}°`]),
+                            explanation: `∠PRQ = (1/2) × ∠POQ = (1/2) × ${2 * ang}° = ${ang}°.`
+                        };
+                    },
+                    () => {
+                        const a = randInt(65, 115);
+                        return {
+                            question: `ABCD is a cyclic quadrilateral. If ∠A = ${a}°, find the measure of the opposite angle ∠C.`,
+                            hint: `The sum of either pair of opposite angles of a cyclic quadrilateral is 180°.`,
+                            ...shuffleOptions(`${180 - a}°`, [`${a}°`, `${360 - a}°`, `${90}°`]),
+                            explanation: `∠A + ∠C = 180° ⇒ ∠C = 180° - ${a}° = ${180 - a}°.`
+                        };
+                    }
+                ],
+                'g9-herons-formula': [
+                    () => {
+                        const triples = [[13, 14, 15, 84], [5, 12, 13, 30], [10, 17, 21, 84], [8, 15, 17, 60]];
+                        const [a, b, c, area] = pick(triples);
+                        const s = (a + b + c) / 2;
+                        return {
+                            question: `Find the area of a triangular park whose sides measure ${a} m, ${b} m, and ${c} m using Heron's Formula.`,
+                            hint: `Semi-perimeter s = (${a} + ${b} + ${c})/2 = ${s} m, and Area = √[s(s - a)(s - b)(s - c)].`,
+                            ...shuffleOptions(`${area} m²`, [`${s * 4} m²`, `${area + 14} m²`, `${Math.round(area / 2)} m²`]),
+                            explanation: `s = ${s} m. Area = √[${s}(${s - a})(${s - b})(${s - c})] = ${area} m².`
+                        };
+                    }
+                ],
+                'g9-surface-volumes': [
+                    () => {
+                        const r = pick([7, 14, 21]);
+                        const h = randInt(6, 18);
+                        const vol = Math.round((1 / 3) * (22 / 7) * r * r * h);
+                        return {
+                            question: `A right circular cone has a base radius of ${r} cm and vertical height of ${h} cm. Calculate its volume (use π = 22/7).`,
+                            hint: `Cone volume V = (1/3)πr²h.`,
+                            ...shuffleOptions(`${vol} cm³`, [`${vol * 3} cm³`, `${vol * 2} cm³`, `${vol + 77} cm³`]),
+                            explanation: `V = (1/3) × (22/7) × ${r}² × ${h} = ${vol} cm³.`
+                        };
+                    },
+                    () => {
+                        const r = pick([7, 14]);
+                        const tsa = 3 * (22 / 7) * r * r;
+                        return {
+                            question: `Find the Total Surface Area (TSA) of a solid hemisphere of radius ${r} cm (use π = 22/7).`,
+                            hint: `TSA of a solid hemisphere = Curved Surface Area (2πr²) + Base Circle Area (πr²) = 3πr².`,
+                            ...shuffleOptions(`${tsa} cm²`, [`${(2 * tsa) / 3} cm²`, `${(4 * tsa) / 3} cm²`, `${tsa / 3} cm²`]),
+                            explanation: `TSA = 3 × (22/7) × ${r}² = ${tsa} cm².`
+                        };
+                    }
+                ],
+                'g9-statistics': [
+                    () => {
+                        const low = randInt(10, 40) * 5;
+                        const width = pick([10, 15, 20]);
+                        const high = low + width;
+                        const cm = (low + high) / 2;
+                        return {
+                            question: `Find the class mark (mid-point) of the grouped class interval ${low} – ${high}.`,
+                            hint: `Class mark = (Upper Class Limit + Lower Class Limit) / 2.`,
+                            ...shuffleOptions(cm, [width, low, high]),
+                            explanation: `Class mark = (${low} + ${high}) / 2 = ${cm}.`
+                        };
+                    }
+                ],
+
+                // ---------------- GRADE 10 ----------------
+                'g10-real-numbers': [
+                    () => {
+                        const hcf = randInt(6, 18);
+                        const a = hcf * randInt(3, 7);
+                        const b = hcf * randInt(4, 9);
+                        const lcm = (a * b) / hcf;
+                        return {
+                            question: `Given that HCF(${a}, ${b}) = ${hcf}, find LCM(${a}, ${b}).`,
+                            hint: `Use the fundamental identity: HCF(a, b) × LCM(a, b) = a × b.`,
+                            ...shuffleOptions(lcm, [a * b, lcm * 2, hcf * 2]),
+                            explanation: `LCM = (${a} × ${b}) / ${hcf} = ${lcm}.`
+                        };
+                    },
+                    () => {
+                        const k = randInt(2, 6);
+                        return {
+                            question: `For any natural number n, which digit can the expression ${k * 10}^n never end with?`,
+                            hint: `Look at the units digit of powers of ${k * 10}.`,
+                            ...shuffleOptions('5 (or any non-zero digit)', ['0', 'Even digit', 'Multiple of 10']),
+                            explanation: `Since ${k * 10} ends in 0, ${k * 10}^n always ends in 0 for n ≥ 1.`
+                        };
+                    }
+                ],
+                'g10-polynomials': [
+                    () => {
+                        const alpha = randInt(2, 6);
+                        const beta = -randInt(1, 5);
+                        const sum = alpha + beta;
+                        const prod = alpha * beta;
+                        return {
+                            question: `Find a quadratic polynomial whose sum and product of zeros are ${sum} and ${prod} respectively.`,
+                            hint: `A quadratic polynomial with sum S and product P of zeros is k[x² - Sx + P].`,
+                            ...shuffleOptions(
+                                `x² ${sum >= 0 ? '- ' + sum : '+ ' + Math.abs(sum)}x ${prod >= 0 ? '+ ' + prod : '- ' + Math.abs(prod)}`,
+                                [
+                                    `x² ${sum >= 0 ? '+ ' + sum : '- ' + Math.abs(sum)}x ${prod >= 0 ? '+ ' + prod : '- ' + Math.abs(prod)}`,
+                                    `x² - ${prod}x + ${sum}`,
+                                    `x² + ${sum}x - ${prod}`
+                                ]
+                            ),
+                            explanation: `Substituting S = ${sum} and P = ${prod} into x² - Sx + P gives x² ${sum >= 0 ? '- ' + sum : '+ ' + Math.abs(sum)}x ${prod >= 0 ? '+ ' + prod : '- ' + Math.abs(prod)}.`
+                        };
+                    }
+                ],
+                'g10-pair-linear': [
+                    () => {
+                        const a1 = randInt(2, 5);
+                        const b1 = randInt(3, 7);
+                        const m = randInt(2, 4);
+                        const a2 = a1 * m;
+                        const b2 = b1 * m;
+                        return {
+                            question: `Find the value of k for which the pair of linear equations ${a1}x + ${b1}y = 7 and ${a2}x + ky = 21 has NO solution (parallel lines).`,
+                            hint: `For no solution, a₁/a₂ = b₁/b₂ ≠ c₁/c₂.`,
+                            ...shuffleOptions(b2, [b1, a2, b2 + 2]),
+                            explanation: `${a1}/${a2} = ${b1}/k ⇒ 1/${m} = ${b1}/k ⇒ k = ${b2} (and 7/21 = 1/3 ≠ 1/${m}).`
+                        };
+                    },
+                    () => {
+                        const x = randInt(3, 9);
+                        const y = randInt(2, 7);
+                        const s = x + y;
+                        const d = x - y;
+                        return {
+                            question: `Solve the system of equations: x + y = ${s} and x - y = ${d}. What is the value of x × y?`,
+                            hint: `Add both equations to find 2x = ${s + d}, then find y and multiply x × y.`,
+                            ...shuffleOptions(x * y, [x + y, s * d, x * y + 4]),
+                            explanation: `x = ${x}, y = ${y} ⇒ x × y = ${x * y}.`
+                        };
+                    }
+                ],
+                'g10-quadratic': [
+                    () => {
+                        const r1 = randInt(2, 7);
+                        const r2 = randInt(3, 9);
+                        const b = -(r1 + r2);
+                        const c = r1 * r2;
+                        return {
+                            question: `Find the roots of the quadratic equation: x² ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}x + ${c} = 0.`,
+                            hint: `Factorise into (x - r₁)(x - r₂) = 0 where r₁ + r₂ = ${r1 + r2} and r₁r₂ = ${c}.`,
+                            ...shuffleOptions(`x = ${r1}, ${r2}`, [`x = -${r1}, -${r2}`, `x = ${r1}, -${r2}`, `x = ${r1 + 1}, ${r2 - 1}`]),
+                            explanation: `(x - ${r1})(x - ${r2}) = 0 ⇒ x = ${r1} or x = ${r2}.`
+                        };
+                    },
+                    () => {
+                        const k = randInt(2, 6);
+                        const b = 2 * k;
+                        return {
+                            question: `If the quadratic equation x² + ${b}x + k = 0 has two equal real roots, find the non-zero value of k.`,
+                            hint: `Equal real roots occur when the discriminant D = b² - 4ac = 0.`,
+                            ...shuffleOptions(k * k, [2 * k, k, k * k + 1]),
+                            explanation: `D = (${b})² - 4(1)(k) = 0 ⇒ 4k = ${b * b} ⇒ k = ${k * k}.`
+                        };
+                    }
+                ],
+                'g10-arithmetic-prog': [
+                    () => {
+                        const a = randInt(3, 15);
+                        const d = randInt(3, 8);
+                        const n = randInt(10, 18);
+                        const nth = a + (n - 1) * d;
+                        return {
+                            question: `Find the ${n}th term of the Arithmetic Progression (AP): ${a}, ${a + d}, ${a + 2 * d}, ${a + 3 * d}, ...`,
+                            hint: `Use aₙ = a + (n - 1)d with a = ${a}, d = ${d}, n = ${n}.`,
+                            ...shuffleOptions(nth, [a + n * d, nth - d, nth + a]),
+                            explanation: `a_${n} = ${a} + (${n} - 1) × ${d} = ${nth}.`
+                        };
+                    },
+                    () => {
+                        const a = randInt(2, 8);
+                        const d = randInt(2, 6);
+                        const n = pick([10, 12, 15, 20]);
+                        const sn = (n / 2) * (2 * a + (n - 1) * d);
+                        return {
+                            question: `Calculate the sum of the first ${n} terms of an AP whose first term is ${a} and common difference is ${d}.`,
+                            hint: `Use Sₙ = (n/2)[2a + (n - 1)d].`,
+                            ...shuffleOptions(sn, [a + (n - 1) * d, sn + n, sn - a]),
+                            explanation: `S_${n} = (${n}/2)[2(${a}) + (${n} - 1)(${d})] = ${sn}.`
+                        };
+                    }
+                ],
+                'g10-triangles-similarity': [
+                    () => {
+                        const ad = randInt(2, 6);
+                        const db = randInt(3, 8);
+                        const ae = randInt(3, 9);
+                        const ec = ((db * ae) / ad).toFixed(1).replace(/\.0$/, '');
+                        return {
+                            question: `In △ABC, DE ∥ BC with D on AB and E on AC. If AD = ${ad} cm, DB = ${db} cm, and AE = ${ae} cm, find EC.`,
+                            hint: `By Basic Proportionality Theorem (Thales Theorem), AD / DB = AE / EC.`,
+                            ...shuffleOptions(`${ec} cm`, [`${(ad + db)} cm`, `${(ae + 2)} cm`, `${((ad * ae) / db).toFixed(1)} cm`]),
+                            explanation: `${ad}/${db} = ${ae}/EC ⇒ EC = (${db} × ${ae}) / ${ad} = ${ec} cm.`
+                        };
+                    }
+                ],
+                'g10-coordinate-geom': [
+                    () => {
+                        const x1 = randInt(-4, 4);
+                        const y1 = randInt(-3, 5);
+                        const dx = pick([3, 6, 5]);
+                        const dy = dx === 3 ? 4 : dx === 6 ? 8 : 12;
+                        const x2 = x1 + dx;
+                        const y2 = y1 + dy;
+                        const dist = Math.hypot(dx, dy);
+                        return {
+                            question: `Find the distance between the points P(${x1}, ${y1}) and Q(${x2}, ${y2}).`,
+                            hint: `Distance d = √[(x₂ - x₁)² + (y₂ - y₁)²].`,
+                            ...shuffleOptions(`${dist} units`, [`${dx + dy} units`, `${dist + 2} units`, `${Math.abs(dx - dy)} units`]),
+                            explanation: `d = √(${dx}² + ${dy}²) = ${dist} units.`
+                        };
+                    },
+                    () => {
+                        const x1 = randInt(-6, 4);
+                        const y1 = randInt(-4, 6);
+                        const x2 = x1 + randInt(2, 6) * 2;
+                        const y2 = y1 + randInt(2, 6) * 2;
+                        const mx = (x1 + x2) / 2;
+                        const my = (y1 + y2) / 2;
+                        return {
+                            question: `Find the coordinates of the mid-point of the line segment joining A(${x1}, ${y1}) and B(${x2}, ${y2}).`,
+                            hint: `Mid-point M = ((x₁ + x₂)/2, (y₁ + y₂)/2).`,
+                            ...shuffleOptions(`(${mx}, ${my})`, [`(${my}, ${mx})`, `(${x2 - x1}, ${y2 - y1})`, `(${mx + 1}, ${my - 1})`]),
+                            explanation: `M = ((${x1} + ${x2})/2, (${y1} + ${y2})/2) = (${mx}, ${my}).`
+                        };
+                    }
+                ],
+                'g10-trigonometry-intro': [
+                    () => {
                         const triples = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]];
                         const [p, b, h] = pick(triples);
-                        const sh = shuffleOptions(`${b}/${h}`, [`${p}/${h}`, `${p}/${b}`, `${h}/${b}`]);
-                        qObj = {
-                            question: `In a right-angled triangle ABC (right-angled at B), if sin A = ${p}/${h}, what is the value of cos A?`,
-                            hint: `Use Pythagoras theorem (Base² = Hypotenuse² - Perpendicular²) or sin²A + cos²A = 1.`,
-                            ...sh,
-                            explanation: `Perpendicular = ${p}, Hypotenuse = ${h} ⇒ Base = √(${h}² - ${p}²) = ${b}. Therefore, cos A = Base/Hypotenuse = ${b}/${h}.`
+                        return {
+                            question: `In a right-angled triangle ABC (∠B = 90°), if sin A = ${p}/${h}, find the value of cos A.`,
+                            hint: `Base = √(Hypotenuse² - Perpendicular²) and cos A = Base / Hypotenuse.`,
+                            ...shuffleOptions(`${b}/${h}`, [`${p}/${h}`, `${p}/${b}`, `${h}/${b}`]),
+                            explanation: `Base = √(${h}² - ${p}²) = ${b}, so cos A = ${b}/${h}.`
+                        };
+                    },
+                    () => {
+                        const k = randInt(3, 9);
+                        return {
+                            question: `Evaluate: ${k} sec²(45°) - ${k} tan²(45°)`,
+                            hint: `Recall the identity sec²θ - tan²θ = 1 (or sec 45° = √2, tan 45° = 1).`,
+                            ...shuffleOptions(k, [0, 2 * k, 1]),
+                            explanation: `${k}(sec²45° - tan²45°) = ${k}(1) = ${k}.`
                         };
                     }
-                } else if (tName.includes('coordinate')) {
-                    const x1 = randInt(-4, 4);
-                    const y1 = randInt(-3, 5);
-                    const dx = pick([3, 6, 5]);
-                    const dy = dx === 3 ? 4 : dx === 6 ? 8 : 12;
-                    const x2 = x1 + dx;
-                    const y2 = y1 + dy;
-                    const dist = Math.hypot(dx, dy);
-                    const sh = shuffleOptions(`${dist} units`, [`${dx + dy} units`, `${dist + 2} units`, `${Math.abs(dx - dy)} units`]);
+                ],
+                'g10-heights-distances': [
+                    () => {
+                        const dist = pick([10, 15, 20, 30, 45]);
+                        return {
+                            question: `From a point on level ground ${dist} m away from the foot of a vertical tower, the angle of elevation of the top of the tower is 60°. Find the height of the tower.`,
+                            hint: `tan(60°) = Height / ${dist}, with tan(60°) = √3.`,
+                            ...shuffleOptions(`${dist}√3 m`, [`${dist} m`, `${dist}/√3 m`, `${dist * 2} m`]),
+                            explanation: `Height = ${dist} × tan(60°) = ${dist}√3 m.`
+                        };
+                    },
+                    () => {
+                        const h = pick([12, 18, 25, 36]);
+                        return {
+                            question: `When the Sun's altitude is 45°, what is the length of the shadow cast on level ground by a vertical pole of height ${h} m?`,
+                            hint: `tan(45°) = Pole Height / Shadow Length = 1.`,
+                            ...shuffleOptions(`${h} m`, [`${h}√3 m`, `${h / 2} m`, `${h * 2} m`]),
+                            explanation: `Since tan(45°) = 1, Shadow Length = Pole Height = ${h} m.`
+                        };
+                    }
+                ],
+                'g10-circles-tangents': [
+                    () => {
+                        const triples = [[5, 12, 13], [8, 15, 17], [7, 24, 25], [9, 40, 41]];
+                        const [r, t, d] = pick(triples);
+                        return {
+                            question: `From an external point Q, the length of the tangent to a circle is ${t} cm and the distance of Q from the center O is ${d} cm. Find the radius of the circle.`,
+                            hint: `The tangent is perpendicular to the radius at the point of contact, forming a right triangle with hypotenuse ${d} cm.`,
+                            ...shuffleOptions(`${r} cm`, [`${d - t} cm`, `${t - r} cm`, `${r + 2} cm`]),
+                            explanation: `Radius r = √(${d}² - ${t}²) = √(${d * d - t * t}) = ${r} cm.`
+                        };
+                    }
+                ],
+                'g10-areas-circles': [
+                    () => {
+                        const r = pick([7, 14, 21]);
+                        const theta = pick([60, 90, 120]);
+                        const arc = Math.round((theta / 360) * 2 * (22 / 7) * r);
+                        return {
+                            question: `In a circle of radius ${r} cm, an arc subtends an angle of ${theta}° at the center. Find the length of the arc (use π = 22/7).`,
+                            hint: `Arc length L = (θ / 360°) × 2πr.`,
+                            ...shuffleOptions(`${arc} cm`, [`${arc * 2} cm`, `${Math.round(arc / 2)} cm`, `${arc + 7} cm`]),
+                            explanation: `L = (${theta}/360) × 2 × (22/7) × ${r} = ${arc} cm.`
+                        };
+                    },
+                    () => {
+                        const r = pick([7, 14]);
+                        const theta = pick([60, 90]);
+                        const sectorArea = ((theta / 360) * (22 / 7) * r * r).toFixed(1).replace(/\.0$/, '');
+                        return {
+                            question: `Find the area of a sector of a circle with radius ${r} cm if the angle of the sector is ${theta}° (use π = 22/7).`,
+                            hint: `Area of sector = (θ / 360°) × πr².`,
+                            ...shuffleOptions(`${sectorArea} cm²`, [`${(Number(sectorArea) * 2).toFixed(1).replace(/\.0$/, '')} cm²`, `${(22 / 7) * r * r} cm²`, `${Number(sectorArea) + 14} cm²`]),
+                            explanation: `Area = (${theta}/360) × (22/7) × ${r}² = ${sectorArea} cm².`
+                        };
+                    }
+                ],
+                'g10-surface-volumes': [
+                    () => {
+                        const r = pick([7, 14]);
+                        const h = randInt(10, 20);
+                        // Cylinder with hemispherical depression scooped out of one end: TSA = 2πrh + πr² + 2πr² = 2πrh + 3πr²
+                        const tsa = Math.round(2 * (22 / 7) * r * h + 3 * (22 / 7) * r * r);
+                        return {
+                            question: `A wooden solid cylinder has height ${h} cm and base radius ${r} cm. A hemisphere of the same radius is scooped out from one end. Find the total surface area of the remaining solid (use π = 22/7).`,
+                            hint: `TSA = Cylinder CSA (2πrh) + Bottom Circle (πr²) + Hemisphere CSA (2πr²) = 2πrh + 3πr².`,
+                            ...shuffleOptions(`${tsa} cm²`, [`${Math.round(2 * (22 / 7) * r * (h + r))} cm²`, `${tsa - 154} cm²`, `${tsa + 154} cm²`]),
+                            explanation: `TSA = 2(22/7)(${r})(${h}) + 3(22/7)(${r}²) = ${tsa} cm².`
+                        };
+                    }
+                ],
+                'g10-statistics': [
+                    () => {
+                        const mean = randInt(18, 28);
+                        const median = mean + randInt(1, 4);
+                        const mode = 3 * median - 2 * mean;
+                        return {
+                            question: `In a moderately skewed frequency distribution, if the Mean is ${mean} and the Median is ${median}, find the Mode using the empirical formula.`,
+                            hint: `Empirical relationship: Mode = 3(Median) - 2(Mean).`,
+                            ...shuffleOptions(mode, [2 * median - mean, 3 * mean - 2 * median, median + mean]),
+                            explanation: `Mode = 3(${median}) - 2(${mean}) = ${3 * median} - ${2 * mean} = ${mode}.`
+                        };
+                    }
+                ],
+                'g10-probability': [
+                    () => {
+                        const red = randInt(3, 7);
+                        const blue = randInt(4, 8);
+                        const green = randInt(2, 5);
+                        const total = red + blue + green;
+                        const notBlue = red + green;
+                        const g = gcd(notBlue, total);
+                        return {
+                            question: `A bag contains ${red} red, ${blue} blue, and ${green} green marbles. One marble is drawn at random. What is the probability that it is NOT blue?`,
+                            hint: `P(not blue) = (Red + Green) / Total marbles.`,
+                            ...shuffleOptions(`${notBlue / g}/${total / g}`, [`${blue / gcd(blue, total)}/${total / gcd(blue, total)}`, `${red / gcd(red, total)}/${total / gcd(red, total)}`, `${notBlue}/${blue}`]),
+                            explanation: `Total = ${total}, Non-blue = ${notBlue}. Probability = ${notBlue}/${total} = ${notBlue / g}/${total / g}.`
+                        };
+                    },
+                    () => {
+                        const pE = (randInt(15, 82) / 100).toFixed(2);
+                        const pNotE = (1 - parseFloat(pE)).toFixed(2);
+                        return {
+                            question: `If the probability of winning a game is P(E) = ${pE}, what is the probability of NOT winning the game, P(not E)?`,
+                            hint: `Complementary events satisfy P(E) + P(not E) = 1.`,
+                            ...shuffleOptions(pNotE, [(parseFloat(pE) / 2).toFixed(2), (1 + parseFloat(pE)).toFixed(2), (parseFloat(pNotE) + 0.1).toFixed(2)]),
+                            explanation: `P(not E) = 1 - ${pE} = ${pNotE}.`
+                        };
+                    }
+                ]
+            };
+
+            const generated = [];
+            const seenPrompts = new Set();
+
+            for (let i = 0; i < count; i++) {
+                const topic = topics[i % topics.length];
+                const pool = TOPIC_GENERATORS[topic.id];
+                let qObj = null;
+
+                // Try up to 12 attempts to produce a unique question stem for this exact topic ID
+                for (let attempt = 0; attempt < 12; attempt++) {
+                    const archetypeFn = pool
+                        ? pool[(i + attempt) % pool.length]
+                        : null;
+                    const candidate = archetypeFn
+                        ? archetypeFn(scale)
+                        : null;
+
+                    if (candidate && !seenPrompts.has(candidate.question)) {
+                        seenPrompts.add(candidate.question);
+                        qObj = candidate;
+                        break;
+                    }
+                    if (candidate) qObj = candidate;
+                }
+
+                // Fallback only if a topic ID wasn't in the registry
+                if (!qObj) {
+                    const k = Math.round(randInt(4, 14) * scale);
+                    const n1 = k * randInt(2, 5);
+                    const n2 = k * randInt(3, 7);
+                    const h = gcd(n1, n2);
+                    const l = (n1 * n2) / h;
                     qObj = {
-                        question: `Find the distance between the points P(${x1}, ${y1}) and Q(${x2}, ${y2}) on the Cartesian plane.`,
-                        hint: `Apply the Distance Formula: d = √[(x₂ - x₁)² + (y₂ - y₁)²].`,
-                        ...sh,
-                        explanation: `d = √[(${x2} - (${x1}))² + (${y2} - (${y1}))²] = √(${dx}² + ${dy}²) = √${dx * dx + dy * dy} = ${dist} units.`
-                    };
-                } else if (tName.includes('probability')) {
-                    const red = randInt(3, 7);
-                    const blue = randInt(4, 8);
-                    const green = randInt(2, 5);
-                    const total = red + blue + green;
-                    const notBlue = red + green;
-                    const sh = shuffleOptions(`${notBlue}/${total}`, [`${blue}/${total}`, `${red}/${total}`, `${green}/${total}`]);
-                    qObj = {
-                        question: `A bag contains ${red} red, ${blue} blue, and ${green} green marbles. If one marble is drawn at random, what is the probability that it is NOT blue?`,
-                        hint: `P(not blue) = 1 - P(blue) = (Red + Green) / Total marbles.`,
-                        ...sh,
-                        explanation: `Total marbles = ${red} + ${blue} + ${green} = ${total}. Non-blue marbles = ${red} + ${green} = ${notBlue}. Probability = ${notBlue}/${total}.`
-                    };
-                } else if (tName.includes('linear') || tName.includes('equation')) {
-                    const x = randInt(3, 12);
-                    const a = randInt(3, 8);
-                    const b = randInt(4, 15);
-                    const rhs = a * x + b;
-                    const sh = shuffleOptions(`x = ${x}`, [`x = ${x + 2}`, `x = ${Math.max(1, x - 2)}`, `x = ${rhs - b}`]);
-                    qObj = {
-                        question: `Solve for x: ${a}x + ${b} = ${rhs}`,
-                        hint: `Subtract ${b} from both sides first, then divide by ${a}.`,
-                        ...sh,
-                        explanation: `${a}x = ${rhs} - ${b} = ${rhs - b} ⇒ x = ${rhs - b} / ${a} = ${x}.`
-                    };
-                } else if (tName.includes('comparing') || tName.includes('ratio') || tName.includes('percent') || tName.includes('interest')) {
-                    const cp = pick([400, 500, 800, 1200, 1500]);
-                    const profitPct = pick([10, 15, 20, 25]);
-                    const sp = cp + (cp * profitPct) / 100;
-                    const sh = shuffleOptions(`₹${sp}`, [`₹${cp - (cp * profitPct) / 100}`, `₹${cp + profitPct}`, `₹${sp + 50}`]);
-                    qObj = {
-                        question: `A shopkeeper buys an article for ₹${cp} and sells it at a profit of ${profitPct}%. What is the selling price (SP)?`,
-                        hint: `SP = CP + (${profitPct}% of CP).`,
-                        ...sh,
-                        explanation: `Profit = (${profitPct}/100) × ${cp} = ₹${(cp * profitPct) / 100}. Selling Price = ${cp} + ${(cp * profitPct) / 100} = ₹${sp}.`
-                    };
-                } else if (tName.includes('triangle') || tName.includes('lines') || tName.includes('angle') || tName.includes('quadrilateral')) {
-                    const a1 = randInt(42, 74);
-                    const a2 = randInt(38, 68);
-                    const ext = a1 + a2;
-                    const sh = shuffleOptions(`${ext}°`, [`${180 - ext}°`, `${Math.abs(a1 - a2)}°`, `${ext + 15}°`]);
-                    qObj = {
-                        question: `In a triangle, two interior opposite angles measure ${a1}° and ${a2}°. What is the measure of the exterior angle formed by extending the third side?`,
-                        hint: `By the Exterior Angle Theorem, an exterior angle of a triangle equals the sum of its two interior opposite angles.`,
-                        ...sh,
-                        explanation: `Exterior angle = ${a1}° + ${a2}° = ${ext}°.`
-                    };
-                } else if (tName.includes('statistic') || tName.includes('data')) {
-                    const base = randInt(12, 24);
-                    const nums = [base - 4, base - 2, base, base + 2, base + 4];
-                    const sh = shuffleOptions(base, [base + 2, base - 2, base * 5]);
-                    qObj = {
-                        question: `Find the arithmetic mean of the observations: ${nums.join(', ')}.`,
-                        hint: `Mean = (Sum of all observations) ÷ (Total number of observations).`,
-                        ...sh,
-                        explanation: `Sum = ${nums.reduce((s, v) => s + v, 0)}, Count = 5 ⇒ Mean = ${nums.reduce((s, v) => s + v, 0)} / 5 = ${base}.`
-                    };
-                } else {
-                    // Number Systems, HCF/LCM, Exponents, Polynomials & General Grade-Scaled Problems
-                    const k = Math.round(randInt(4, 12) * mult);
-                    const p = randInt(2, 5);
-                    const q = randInt(3, 7);
-                    const n1 = k * p;
-                    const n2 = k * q;
-                    const gcd = (x, y) => (!y ? x : gcd(y, x % y));
-                    const hcf = gcd(n1, n2);
-                    const lcm = (n1 * n2) / hcf;
-                    const sh = shuffleOptions(`HCF = ${hcf}, LCM = ${lcm}`, [`HCF = ${lcm}, LCM = ${hcf}`, `HCF = ${hcf * 2}, LCM = ${lcm}`, `HCF = ${hcf}, LCM = ${n1 * n2}`]);
-                    qObj = {
-                        question: `Find the HCF and LCM of ${n1} and ${n2} using prime factorization.`,
-                        hint: `Use the identity HCF(a, b) × LCM(a, b) = a × b.`,
-                        ...sh,
-                        explanation: `Common factor gives HCF(${n1}, ${n2}) = ${hcf}, and LCM = (${n1} × ${n2}) / ${hcf} = ${lcm}.`
+                        question: `[${topic.name}] Find the HCF and LCM of ${n1} and ${n2}.`,
+                        hint: `HCF × LCM = ${n1} × ${n2}.`,
+                        ...shuffleOptions(`HCF = ${h}, LCM = ${l}`, [`HCF = ${l}, LCM = ${h}`, `HCF = ${h * 2}, LCM = ${l}`, `HCF = ${h}, LCM = ${n1 * n2}`]),
+                        explanation: `HCF(${n1}, ${n2}) = ${h} and LCM = ${l}.`
                     };
                 }
 
