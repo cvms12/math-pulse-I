@@ -3281,6 +3281,29 @@
             filterReportItems('ALL');
             lucide.createIcons();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // CVMS12 Student Hub auto-sync (score, XP, Rs 500/mo rewards & cross-app weak topics)
+            if (window.CVMS12Hub) {
+                const topicLabel = topicStatsList.map(t => t.topicName).slice(0, 3).join(', ') || `Grade ${state.grade} Math`;
+                const sessionRef = `mathpulse:${state.grade}:${state.mode}:${total}:${correct}:${Date.now()}`;
+                window.CVMS12Hub.submitResult({
+                    appId: 'math-pulse-I',
+                    externalRef: sessionRef,
+                    title: `Grade ${state.grade} ${state.mode} — ${topicLabel}`,
+                    topic: topicLabel,
+                    grade: String(state.grade || ''),
+                    score: correct,
+                    maxScore: total,
+                    timeSpentSec: totalTime,
+                    details: { mode: state.mode, wrong, skipped, avgTime, topics: topicStatsList, weakTopics }
+                });
+                window.CVMS12Hub.setSharedState('weak_topics', 'latest', {
+                    source: 'math-pulse-I',
+                    grade: state.grade,
+                    updatedAt: new Date().toISOString(),
+                    topics: weakTopics.map(w => ({ topicId: w.topicId, topicName: w.topicName, topicAcc: w.topicAcc, reason: w.reason }))
+                }, 'math-pulse-I');
+            }
         }
 
         function filterReportItems(filterType) {
@@ -3386,6 +3409,16 @@
             renderTopicsGrid();
             updateSelectedSummary();
         }
+    </script>
+    <script src="https://cvms12.github.io/student-dashboard/sdk/platform-sdk.js"></script>
+    <script>
+      if (window.CVMS12Hub) {
+        window.addEventListener('DOMContentLoaded', () => {
+          window.CVMS12Hub.mountBadge({ appId: 'math-pulse-I' });
+          const ctx = window.CVMS12Hub.getLaunchContext();
+          if (ctx.topic) window.CVMS12Hub.showToast(`Assigned focus: ${ctx.topic}`, 'info');
+        });
+      }
     </script>
 </body>
 </html>
