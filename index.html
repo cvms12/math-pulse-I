@@ -3413,7 +3413,8 @@
     <script src="https://cvms12.github.io/student-dashboard/sdk/platform-sdk.js"></script>
     <script>
       if (window.CVMS12Hub) {
-        window.addEventListener('DOMContentLoaded', () => {
+        window.CVMS12Hub.requireLogin({ appId: 'math-pulse-I' }).then((user) => {
+          if (!user) return;
           window.CVMS12Hub.mountBadge({ appId: 'math-pulse-I' });
           const ctx = window.CVMS12Hub.getLaunchContext();
           if (ctx.topic) window.CVMS12Hub.showToast(`Assigned focus: ${ctx.topic}`, 'info');
